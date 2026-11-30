@@ -1,5 +1,5 @@
 let PRODUCTS = [], currentCat = "All", cart = [];
-const API = "https://onrender.com";
+const API = "https://jsr-mart.onrender.com";
 
 const FALLBACK_PRODUCTS = [
   { id: 1, name: "Samsung Galaxy M17e 5G (8GB/128GB)", cat: "Mobiles", price: 16199, mrp: 21999, img: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=500" },
@@ -127,7 +127,7 @@ function closeModals() { document.querySelectorAll(".modal-bg").forEach(m => m.c
 async function placeOrder() {
   if (!cart.length) return alert("Cart khaali hai!");
   try {
-await fetch("https://onrender.com", {
+await fetch("https://jsr-mart.onrender.com", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ items: cart, total: cart.reduce((s, i) => s + i.price, 0) })
