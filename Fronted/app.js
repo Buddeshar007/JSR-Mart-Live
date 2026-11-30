@@ -127,7 +127,7 @@ function closeModals() { document.querySelectorAll(".modal-bg").forEach(m => m.c
 async function placeOrder() {
   if (!cart.length) return alert("Cart khaali hai!");
   try {
-await fetch("https://jsr-mart.onrender.com", {
+await fetch("https://jsr-mart.onrender.com/api/orders", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ items: cart, total: cart.reduce((s, i) => s + i.price, 0) })
