@@ -18,6 +18,8 @@ const FALLBACK_PRODUCTS = [
   { id: 14, name: "Happilo California Almonds 500g", cat: "Groceries", price: 399, mrp: 699, img: "https://images.unsplash.com/photo-1508061253366-f7da158b6d46?w=500" },
   { id: 15, name: "Surf Excel Matic Liquid 2 Litre", cat: "Daily Needs", price: 389, mrp: 480, img: "https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?w=500" }
 ];
+
+
 const FALLBACK_PRODUCTS = [
   { id: 1, name: "Samsung Galaxy M17e 5G (8GB/128GB)", cat: "Mobiles", price: 16199, mrp: 21999, img: "https://media-amazon.com" },
   { id: 2, name: "OnePlus Nord CE 4 Lite 5G", cat: "Mobiles", price: 19999, mrp: 24999, img: "https://media-amazon.com" },
