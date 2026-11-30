@@ -109,7 +109,7 @@
 </div>
 
 <script>
-const API = "https://onrender.com";
+const API = "https://jsr-mart.onrender.com/api/products";
 let isOnline = false;
 
 function getLocalProducts() {
@@ -119,7 +119,7 @@ function getLocalProducts() {
 async function loadList() {
   const badge = document.getElementById("srvBadge");
   try {
-    const res = await fetch(API);
+
     if (!res.ok) throw 0;
     const data = await res.json();
     isOnline = true;
