@@ -1,287 +1,179 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JSR Mart - Pardih ka Premium Mart</title>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JSRMart.in - Great deals, Great prices</title>
+<script src="https://cdn.tailwindcss.com"></script>
 <style>
-:root{
---maroon:#7A0C2E;
---maroon-dark:#5A0822;
---rose:#C0265A;
---gold:#C9A86A;
---gold-light:#F5E6C8;
---cream:#FDF8F4;
---cream-dark:#F7EDE6;
---charcoal:#1A1A1A;
---grey:#6B6B6B;
---white:#FFFFFF;
---border:#EAD9C8;
---border-soft:#F2E6D8;
-}
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
-body{background:var(--cream);color:var(--charcoal);overflow-x:hidden;padding-bottom:40px}
-a{text-decoration:none;color:inherit}
+*{font-family:Arial,system-ui} ::-webkit-scrollbar{height:6px} .no-bar::-webkit-scrollbar{display:none}
+.line2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card:hover{box-shadow:0 8px 20px rgba(0,0,0,.15)}
+.thumb{border:2px solid transparent} .thumb.active{border-color:#FF9900}
+</style></head>
+<body class="bg-[#E3E6E6]">
 
-/* ===== MOVING STRIP - PREMIUM ===== */
-.marquee{background:var(--charcoal);color:#EDEDED;overflow:hidden;white-space:nowrap;padding:9px 0;font-size:12.5px;font-weight:600;letter-spacing:.3px}
-.marquee span{display:inline-block;padding-left:100%;animation:scroll 26s linear infinite}
-.marquee b{color:var(--gold)}
-@keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
-
-/* ===== HEADER - PREMIUM ===== */
-header{background:rgba(255,255,255,.95);backdrop-filter:blur(12px);position:sticky;top:0;z-index:50;box-shadow:0 2px 20px rgba(122,12,46,.08);border-bottom:1px solid var(--border)}
-.topbar{display:flex;align-items:center;gap:14px;padding:14px 5%;flex-wrap:wrap}
-.logo{font-size:26px;font-weight:900;letter-spacing:-.5px;cursor:pointer;color:var(--charcoal)}
-.logo b{color:var(--maroon)}
-.logo small{font-size:10px;background:var(--gold);color:#fff;padding:2px 6px;border-radius:4px;vertical-align:super;letter-spacing:1px}
-.search{flex:1;min-width:200px;display:flex;background:var(--cream);border-radius:30px;overflow:hidden;border:1px solid var(--border)}
-.search input{flex:1;border:none;outline:none;padding:12px 16px;background:transparent;font-size:14px}
-.search input::placeholder{color:#A0A0A0}
-.search button{background:var(--maroon);color:#fff;border:none;padding:0 20px;font-weight:700;cursor:pointer;letter-spacing:.3px}
-.search button:hover{background:var(--maroon-dark)}
-.h-btn{border:1px solid var(--border);background:var(--white);padding:9px 15px;border-radius:20px;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap;color:var(--charcoal)}
-.h-btn.primary{background:var(--charcoal);color:#fff;border-color:var(--charcoal)}
-#cartCount{background:var(--maroon);color:#fff;border-radius:50%;padding:1px 7px;font-size:11px;margin-left:4px}
-.nav{display:flex;gap:6px;padding:0 5% 12px;overflow-x:auto;scrollbar-width:none}
-.nav button{border:none;background:transparent;padding:8px 14px;border-radius:20px;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap;color:var(--grey)}
-.nav button.active{background:var(--maroon);color:#fff}
-.nav button:hover{color:var(--maroon)}
-
-/* ===== HERO - PREMIUM GRADIENT ===== */
-.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#1A1A1A 0%,#7A0C2E 55%,#C0265A 100%);color:#fff;padding:38px 5% 30px}
-#heroCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.5}
-.hero-in{position:relative;z-index:2}
-.hero-in h1{font-size:38px;line-height:1.12;font-weight:800;max-width:620px;letter-spacing:-.5px}
-.hero-in h1 span{color:var(--gold);font-style:italic}
-.hero-in p{color:#E8D5D5;margin:13px 0 20px;max-width:520px;font-size:15px;line-height:1.6}
-.hero-btns{display:flex;gap:10px;flex-wrap:wrap}
-.btn-white{background:#fff;color:var(--maroon);padding:12px 24px;border-radius:30px;font-weight:700;border:none;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.25)}
-.btn-dark{background:transparent;color:#fff;padding:12px 24px;border-radius:30px;font-weight:700;border:1.5px solid rgba(255,255,255,.4);cursor:pointer}
-.hero-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
-.h-tile{background:rgba(255,255,255,.96);border-radius:16px;padding:14px;color:var(--charcoal);cursor:pointer;transition:.3s;border:1px solid rgba(255,255,255,.6)}
-.h-tile:hover{transform:translateY(-6px);box-shadow:0 18px 30px rgba(0,0,0,.25)}
-.h-tile h4{font-size:14px}
-.h-tile img{width:100%;height:88px;object-fit:cover;border-radius:10px;margin:8px 0}
-.h-tile span{font-size:12px;color:var(--maroon);font-weight:700}
-
-/* ===== SECTION ===== */
-.wrap{width:min(1150px,94%);margin:22px auto}
-.sec-title{display:flex;justify-content:space-between;align-items:center;margin:28px 0 14px}
-.sec-title h2{font-size:21px;font-weight:800;color:var(--charcoal);letter-spacing:-.3px}
-.sec-title span{color:var(--maroon);font-weight:700;font-size:13px;cursor:pointer}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.row{display:flex;gap:16px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
-.row .card{min-width:240px;scroll-snap-align:start}
-.promo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.p-ban{border-radius:18px;overflow:hidden;position:relative;background:linear-gradient(135deg,var(--maroon),#2A0A12);color:#fff;display:flex;min-height:160px;cursor:pointer;transition:.3s}
-.p-ban:nth-child(2){background:linear-gradient(135deg,#1A1A1A,#4A1220)}
-.p-ban:nth-child(3){background:linear-gradient(135deg,#8B6F2B,#C9A86A)}
-.p-ban:hover{transform:scale(1.02)}
-.p-ban div{padding:18px;position:relative;z-index:2}
-.p-ban small{background:var(--gold);color:#1A1A1A;padding:4px 9px;border-radius:20px;font-size:11px;font-weight:800;letter-spacing:.5px}
-.p-ban h3{margin:12px 0;font-size:20px;line-height:1.25;font-weight:800}
-.p-ban button{background:#fff;color:var(--maroon);border:none;padding:8px 16px;border-radius:20px;font-weight:700;cursor:pointer}
-.p-ban img{position:absolute;right:0;top:0;width:55%;height:100%;object-fit:cover;opacity:.85}
-
-/* ===== PRODUCT CARD - PREMIUM ===== */
-.card{background:#fff;border-radius:16px;overflow:hidden;position:relative;box-shadow:0 4px 18px rgba(0,0,0,.05);transition:transform .15s ease,box-shadow .3s;border:1px solid var(--border-soft);transform-style:preserve-3d;will-change:transform;cursor:pointer}
-.card:hover{box-shadow:0 16px 32px rgba(122,12,46,.14);border-color:var(--border);transform:translateY(-2px)}
-.card img{width:100%;height:180px;object-fit:cover}
-.card h4{padding:12px 12px 6px;font-size:14px;line-height:1.45;min-height:52px;color:var(--charcoal);font-weight:600}
-.price-row{display:flex;justify-content:space-between;align-items:center;padding:0 12px 14px}
-.price-row b{font-size:17px;color:var(--charcoal)}
-.price-row s{color:#A0A0A0;font-size:13px;margin-left:6px}
-.add-pill{background:var(--charcoal);color:#fff;border:none;padding:8px 16px;border-radius:20px;font-weight:700;cursor:pointer;font-size:13px}
-.add-pill:hover{background:var(--maroon)}
-.add-pill:active{transform:scale(.95)}
-.off-tag{position:absolute;top:10px;left:10px;background:var(--maroon);color:#fff;padding:4px 9px;border-radius:20px;font-size:11px;font-weight:700;z-index:2;letter-spacing:.3px}
-.out-of-stock{opacity:.75}
-.out-of-stock img{filter:grayscale(1)}
-
-/* ===== BRAND / ZONE ===== */
-.brands{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px}
-.b-circ{min-width:78px;height:78px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.05);cursor:pointer;border:1px solid var(--border);color:var(--charcoal);letter-spacing:.5px}
-.b-circ:hover{background:var(--maroon);color:#fff;border-color:var(--maroon)}
-.zone-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
-.z-card{background:#fff;border-radius:16px;padding:10px;text-align:center;cursor:pointer;transition:.3s;border:1px solid var(--border-soft)}
-.z-card:hover{transform:translateY(-5px);border-color:var(--gold)}
-.z-img{height:90px;border-radius:12px;overflow:hidden;background:var(--cream)}
-.z-img img{width:100%;height:100%;object-fit:cover}
-.z-card span{font-weight:700;font-size:13px;display:block;margin-top:8px;color:var(--charcoal)}
-
-/* ===== FOOTER ===== */
-footer{background:var(--charcoal);color:#B8B8B8;padding:32px 5%;margin-top:32px;border-radius:20px}
-footer h3{color:#fff;margin-bottom:10px}
-footer h3 b{color:var(--gold)}
-footer p{font-size:13px;line-height:1.8}
-
-/* ===== MODAL ===== */
-.modal-bg{position:fixed;inset:0;background:rgba(26,26,26,.6);display:none;align-items:flex-end;justify-content:center;z-index:100}
-.modal-bg.open{display:flex}
-.modal{background:#fff;width:min(480px,100%);max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:22px;animation:up .25s ease}
-@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:translateY(0);opacity:1}}
-.modal input{width:100%;padding:11px 14px;border:1px solid var(--border);border-radius:12px;margin-bottom:12px;outline:none;background:var(--cream)}
-.modal input:focus{border-color:var(--maroon)}
-.btn-grad{width:100%;padding:13px;background:linear-gradient(135deg,var(--maroon),var(--maroon-dark));color:#fff;border:none;border-radius:14px;font-weight:700;font-size:15px;cursor:pointer}
-.c-item button{border:1px solid var(--border);background:#fff;padding:4px 10px;border-radius:8px;cursor:pointer;font-weight:800;color:var(--maroon)}
-.mega{display:none;background:#fff;border-top:1px solid var(--border);padding:16px 5%;grid-template-columns:repeat(4,1fr);gap:14px}
-.mega.open{display:grid}
-.mega h4{margin-bottom:6px;color:var(--maroon)}
-.mega p{font-size:13px;color:var(--grey);cursor:pointer;padding:3px 0}
-.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--charcoal);color:#fff;padding:10px 18px;border-radius:20px;z-index:9999;font-size:14px;border:1px solid var(--gold)}
-@media(max-width:768px){.hero-in h1{font-size:28px}.hero-tiles{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,1fr)}.promo-grid{grid-template-columns:1fr}.zone-grid{grid-template-columns:repeat(3,1fr)}.mega{grid-template-columns:repeat(2,1fr)}.topbar{flex-direction:column;align-items:stretch}.search{order:3}}
-</style>
-</head>
-<body>
-
-<div class="marquee"><span>✦ <b>JSR10</b> CODE SE 10% OFF &nbsp;&nbsp;•&nbsp;&nbsp; FREE Delivery ₹999+ Pe &nbsp;&nbsp;•&nbsp;&nbsp; Pardih • Jamshedpur Me Same Day Delivery &nbsp;&nbsp;•&nbsp;&nbsp; 100% Genuine Products &nbsp;&nbsp;•&nbsp;&nbsp; WhatsApp Pe Order Karo &nbsp;&nbsp;•&nbsp;&nbsp; ✦ <b>JSR10</b> CODE SE 10% OFF</span></div>
-
-<header>
-  <div class="topbar">
-    <div class="logo" onclick="location.reload()">JSR<b>Mart</b> <small>PREMIUM</small></div>
-    <div class="search"><input id="searchInput" placeholder="Search Mobiles, Laptop, Shoes..." oninput="renderAll()"><button onclick="renderAll()">Search</button></div>
-    <button class="h-btn" onclick="openAuth()" id="authBtn">👤 Login</button>
-    <button class="h-btn" onclick="openOrders()">📦 My Orders</button>
-    <button class="h-btn primary" onclick="toggleCartDrawer()">🛒 Cart <span id="cartCount">0</span></button>
-  </div>
-  <div class="nav" id="navRow">
-    <button class="active" onclick="filterCat('All',this)">All</button>
-    <button onclick="filterCat('Mobiles',this)">Mobiles</button>
-    <button onclick="filterCat('Electronics',this)">Electronics</button>
-    <button onclick="filterCat('Appliances',this)">Appliances</button>
-    <button onclick="filterCat('Home',this)">Home</button>
-    <button onclick="filterCat('Fashion',this)">Fashion</button>
-    <button onclick="filterCat('Groceries',this)">Groceries</button>
-    <button onclick="filterCat('Daily Needs',this)">Daily Needs</button>
-    <button onclick="toggleMega()">☰ More ▾</button>
-  </div>
-  <div class="mega" id="megaMenu"></div>
+<header class="sticky top-0 z-50">
+<div class="bg-[#131921] text-white"><div class="max-w-[1400px] mx-auto px-3 py-2 flex items-center gap-4">
+<div class="cursor-pointer shrink-0 leading-none" onclick="location.reload()"><div class="text-[26px] font-black">JSR<span class="text-[#FF9900]">Mart</span><span class="text-[14px]">.in</span></div><div class="text-[10px] text-[#FF9900]">.in</div></div>
+<button onclick="askPin()" class="hidden md:block text-left shrink-0"><span class="text-[12px] text-gray-300 block">Delivering to Jamshedpur 831020</span><b class="text-[13px]">📍 Update location</b></button>
+<div class="flex-1 flex h-[40px] rounded overflow-hidden min-w-[160px]"><select class="bg-[#F3F3F3] text-black text-[12px] px-2 hidden md:block"><option>All</option></select><input id="searchBox" oninput="render()" placeholder="Search JSRMart.in" class="flex-1 px-3 outline-none text-black text-[15px]"><button onclick="render()" class="bg-[#FF9900] px-4 text-[20px]">🔍</button></div>
+<div class="hidden lg:flex items-center gap-1 shrink-0 text-[13px] font-bold">🇮🇳 EN ⌄</div>
+<div class="hidden md:block leading-tight shrink-0"><span class="text-[12px] block">Hello, sign in</span><b class="text-[14px]">Account & Lists ⌄</b></div>
+<div class="hidden md:block leading-tight shrink-0"><span class="text-[12px] block">Returns</span><b class="text-[14px]">& Orders</b></div>
+<!-- TERA NUMBER - HEADER -->
+<a href="tel:9122068042" class="hidden lg:block bg-[#25D366] text-white px-3 py-1.5 rounded-full font-bold text-[13px] shrink-0">📞 9122068042</a>
+<button onclick="toggleCart(true)" class="relative shrink-0"><span class="text-[26px]">🛒</span><b class="text-[14px]">Cart</b><span id="cartBadge" class="absolute -top-1 left-2 bg-[#FF9900] text-black text-[11px] w-5 h-5 rounded-full flex items-center justify-center font-bold">0</span></button>
+</div></div>
+<nav class="bg-[#232F3E] text-white"><div class="max-w-[1400px] mx-auto px-3 flex gap-4 overflow-auto no-bar text-[13.5px] py-2 whitespace-nowrap" id="amzMenu"></div></nav>
 </header>
 
-<div class="hero">
-  <canvas id="heroCanvas"></canvas>
-  <div class="hero-in">
-    <h1>Pardih ka Apna Mart.<br>Ab Sab Kuch <span>Ek Jagah.</span></h1>
-    <p>Mobiles, Electronics, Fashion - Premium Quality, Best Price. WhatsApp pe order karo, ghar pe pao.</p>
-    <div class="hero-btns">
-      <button class="btn-white" onclick="filterCat('Mobiles')">📱 Mobiles Dekho</button>
-      <button class="btn-dark" onclick="filterCat('All')">🛍️ Sab Products →</button>
-    </div>
-    <div class="hero-tiles" id="heroTiles"></div>
-  </div>
-</div>
+<!-- WHATSAPP FLOAT BUTTON -->
+<a href="https://wa.me/919122068042?text=Hi%20JSRMart!%20Mujhe%20order%20karna%20hai" target="_blank" class="fixed bottom-5 right-5 z-50 bg-[#25D366] text-white w-[56px] h-[56px] rounded-full flex items-center justify-center text-[28px] shadow-lg">💬</a>
 
-<div class="wrap">
-  <div class="sec-title"><h2>Today’s Hot Deals</h2><span onclick="filterCat('All')">View All →</span></div>
-  <div class="promo-grid" id="promoBanners"></div>
-  <div class="sec-title"><h2>Smart Picks For You</h2></div>
-  <div class="row" id="smartRow"></div>
-  <div class="sec-title"><h2>Top Brands</h2></div>
-  <div class="brands" id="brandCircles"></div>
-  <div id="zoneSec"></div>
-  <div class="sec-title" id="dealsSec"><h2 id="gridTitle">All Products</h2>
-    <select id="sortSel" onchange="renderAll()" style="padding:8px 12px;border-radius:10px;border:1px solid var(--border);background:#fff">
-      <option value="featured">Featured</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option>
-    </select>
-  </div>
-  <div class="grid" id="productGrid"></div>
-  <div class="sec-title"><h2>Daily Needs - Sasta & Tikau</h2></div>
-  <div class="row" id="dailyRow"></div>
-  <footer>
-    <h3>JSR <b>Mart</b> ⚡ - Pardih, Jharkhand</h3>
-    <p>📍 Pardih, Jamshedpur, Jharkhand 832401<br>📲 WhatsApp pe order karo - Fast Delivery<br>💳 Cash on Delivery Available<br>⭐ Coupon Code: <b style="color:var(--gold)">JSR10</b> - 10% OFF</p>
-    <p style="margin-top:14px;opacity:.6">© 2026 JSR Mart. Made with ❤️ in Pardih.</p>
-  </footer>
-</div>
+<div class="max-w-[1400px] mx-auto px-3 mt-2"><div class="flex gap-2 overflow-auto no-bar pb-2 snap-x" id="heroRow"></div>
+<div class="flex justify-center gap-2 mt-1"><button onclick="scrollHero(-1)" class="bg-white w-8 h-8 rounded-full shadow font-black">‹</button><button onclick="scrollHero(1)" class="bg-white w-8 h-8 rounded-full shadow font-black">›</button></div></div>
 
-<div class="modal-bg" id="cartModal" onclick="if(event.target===this)closeModals()">
-  <div class="modal"><h3 style="margin-bottom:14px">🛒 Aapka Cart <span style="float:right;cursor:pointer" onclick="closeModals()">✕</span></h3>
-  <div id="cartItems"></div>
-  <div style="display:flex;justify-content:space-between;margin:14px 0;font-size:18px"><b>Total Payable</b><b id="cartTotal">₹0</b></div>
-  <button class="btn-grad" onclick="placeOrder()">📲 WhatsApp pe Order Karo →</button>
-  <p style="text-align:center;font-size:12px;color:#888;margin-top:10px">Cash on Delivery • FREE Delivery ₹999+ pe</p></div>
-</div>
-<div class="modal-bg" id="authModal" onclick="if(event.target===this)closeModals()">
-  <div class="modal"><h3>👤 Login / Sign Up</h3><br>
-  <input id="loginEmail" placeholder="Email / Mobile Number">
-  <input id="loginPass" type="password" placeholder="Password (min 4 char)">
-  <button class="btn-grad" onclick="doLogin()">Login Karo →</button>
-  <p style="text-align:center;margin-top:12px;cursor:pointer;color:var(--maroon);font-weight:700" onclick="closeModals()">Close</p></div>
-</div>
-<div class="modal-bg" id="ordersModal" onclick="if(event.target===this)closeModals()">
-  <div class="modal"><h3>📦 My Orders <span style="float:right;cursor:pointer" onclick="closeModals()">✕</span></h3><div id="ordersList" style="margin-top:14px"></div></div>
-</div>
+<div id="sections" class="max-w-[1400px] mx-auto px-3 pb-4"></div>
+
+<div class="max-w-[1400px] mx-auto px-3"><div class="bg-white rounded-lg p-3"><h2 class="font-bold text-[18px]">Bank Offers & Cashback</h2><div class="grid grid-cols-2 md:grid-cols-4 gap-2 mt-2" id="bankRow"></div></div></div>
+
+<!-- FOOTER WITH TERA NUMBER -->
+<footer class="mt-4"><div class="bg-[#37475A] text-white text-center py-3 text-[13px] cursor-pointer" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top</div><div class="bg-[#232F3E] text-white"><div class="max-w-[1400px] mx-auto px-3 py-6 grid grid-cols-2 md:grid-cols-4 gap-4 text-[13px]"><div><b>Get to Know Us</b><p class="text-gray-300 mt-2">About JSRMart<br>Careers<br>Press Releases<br>JSRMart Science</p><p class="mt-3"><b>Connect with Us</b><br>Facebook • Twitter • Instagram</p></div><div><b>Make Money with Us</b><p class="text-gray-300 mt-2">Sell on JSRMart<br>Protect and Build Your Brand<br>Global Selling<br>Become an Affiliate<br>Fulfilment by JSRMart<br>Advertise Your Products</p></div><div><b>Let Us Help You</b><p class="text-gray-300 mt-2">Your Account<br>Returns Centre<br>100% Purchase Protection<br>JSRMart App Download<br>Help</p></div><div><b>All Categories</b><p class="text-gray-300 mt-2">Grocery • Electronics • Fashion • Beauty<br>Home & Kitchen • Premium Fruits • Books<br><br><b class="text-white text-[15px]">Contact Us</b><br><a href="https://wa.me/919122068042" target="_blank" class="text-[#25D366] font-bold">💬 WhatsApp: 9122068042</a><br><a href="tel:9122068042" class="text-[#FF9900] font-bold">📞 Call: 9122068042</a><br><span class="text-gray-300">8:00 AM to 8:00 PM, 365 days<br>Jamshedpur, Jharkhand 831020</span><br><br><a href="https://wa.me/919122068042?text=Hi%20JSRMart!" target="_blank" class="bg-[#25D366] text-white px-4 py-2 rounded-full font-bold inline-block mt-1">Chat on WhatsApp →</a></p></div></div></div><div class="bg-[#131921] text-white text-center py-4 text-[12px]">Conditions of Use & Sale • Privacy Notice • Interest-Based Ads<br>© 1996-2026, JSRMart.com, Inc. or its affiliates • Call / WhatsApp: 9122068042</div></footer>
+
+<!-- DETAIL WITH 4 IMAGES GALLERY -->
+<div id="detailModal" class="fixed inset-0 z-[70] hidden"><div class="absolute inset-0 bg-black/60" onclick="closeDetail()"></div><div class="absolute inset-x-3 top-[3%] md:left-1/2 md:-translate-x-1/2 md:w-[800px] bg-white rounded-xl overflow-hidden max-h-[94vh] overflow-auto"><div id="detailContent"></div></div></div>
+<div id="drawer" class="fixed inset-0 z-[60] hidden"><div class="absolute inset-0 bg-black/50" onclick="toggleCart(false)"></div><div class="absolute right-0 top-0 h-full w-[92%] max-w-[420px] bg-white p-4 overflow-auto"><div class="flex justify-between"><h3 class="font-black text-[18px]">My Cart</h3><button onclick="toggleCart(false)" class="text-[22px]">✕</button></div><div id="cartItems" class="mt-3 space-y-3"></div><div class="mt-4 border-t pt-3"><div class="flex justify-between"><span>You Save</span><b id="saveTxt" class="text-green-600">₹0</b></div><div class="flex justify-between text-[18px] font-black"><span>Total</span><span id="totalTxt">₹0</span></div><select id="payMethod" class="w-full mt-3 border rounded p-3"><option value="COD">Cash on Delivery</option><option value="RAZORPAY">UPI / Card</option></select><input id="addr" placeholder="Full Address + Pincode - Jamshedpur 831020" class="w-full mt-2 border rounded p-3"><button onclick="checkout()" class="w-full mt-3 bg-[#FF9900] py-3 rounded-full font-black">Proceed to Checkout →</button><button onclick="orderOnWhatsApp()" class="w-full mt-2 bg-[#25D366] text-white py-3 rounded-full font-black">💬 WhatsApp pe Order Karo - 9122068042</button><a href="tel:9122068042" class="block text-center mt-2 text-[#007185] font-bold text-[13px]">📞 Call Karo: 9122068042</a></div></div></div>
 
 <script>
-let PRODUCTS=[],currentCat="All",cart=[];
-const API="https://jsr-mart.onrender.com";
-const WHATSAPP_NUMBER="9122068042";
-let appliedCoupon="";
-const FALLBACK_PRODUCTS=[
-{id:1,name:"Samsung Galaxy M17e 5G (8GB/128GB)",cat:"Mobiles",price:16199,mrp:21999,stock:10,img:"https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=500"},
-{id:2,name:"OnePlus Nord CE 4 Lite 5G",cat:"Mobiles",price:19999,mrp:24999,stock:10,img:"https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=500"},
-{id:3,name:"Redmi Note 13 5G (128GB)",cat:"Mobiles",price:15499,mrp:20999,stock:10,img:"https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=500"},
-{id:4,name:"HP 15s Core i5 12th Gen Laptop",cat:"Electronics",price:46990,mrp:58990,stock:5,img:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500"},
-{id:5,name:"boAt Airdopes 141 ANC Earbuds",cat:"Electronics",price:1299,mrp:3490,stock:20,img:"https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=500"},
-{id:6,name:"Sony WH-CH520 Wireless Headphones",cat:"Electronics",price:3990,mrp:5990,stock:10,img:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"},
-{id:7,name:"Noise Pulse 2 Max Smart Watch",cat:"Electronics",price:1499,mrp:4999,stock:15,img:"https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=500"},
-{id:8,name:"LG 7 Kg Front Load Washing Machine",cat:"Appliances",price:34990,mrp:34990,stock:3,img:"https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=500"},
-{id:9,name:"Bajaj Rex 500W Mixer Grinder 3 Jars",cat:"Appliances",price:2199,mrp:3999,stock:10,img:"https://images.unsplash.com/photo-1570222094114-d054a817e56b?w=500"},
-{id:10,name:"Philips Heavyweight Dry Iron",cat:"Appliances",price:899,mrp:1495,stock:10,img:"https://images.unsplash.com/photo-1585515320310-259814833e62?w=500"},
-{id:11,name:"Pigeon Handy Vegetable Chopper",cat:"Home",price:169,mrp:495,stock:30,img:"https://images.unsplash.com/photo-1589927986089-35812388d1f4?w=500"},
-{id:12,name:"Men Cotton Regular Fit T-Shirt",cat:"Fashion",price:349,mrp:899,stock:25,img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500"},
-{id:13,name:"Campus Men Running Sports Shoes",cat:"Fashion",price:999,mrp:1999,stock:12,img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"},
-{id:14,name:"Happilo California Almonds 500g",cat:"Groceries",price:399,mrp:699,stock:40,img:"https://images.unsplash.com/photo-1508061253366-f7da158b6d46?w=500"},
-{id:15,name:"Surf Excel Matic Liquid 2 Litre",cat:"Daily Needs",price:389,mrp:480,stock:20,img:"https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?w=500"}
+function IM(a,b,c,d){return [a,b,c,d]}
+let heroCards=[
+{bg:"bg-[#E4002B]",title:"Black Friday<br>Sale",sub:"Starting<br>₹399*",img1:"https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&q=80",img2:"https://images.unsplash.com/photo-1483985988355-763728e1935b?w=400&q=80",img3:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=80",img4:"https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=400&q=80",badge:"Up to 10% Instant Discount*"},
+{bg:"bg-[#FF8A00]",title:"Starting ₹399<br>Casseroles",sub:"Top Brands | Great Prices",img1:"https://images.unsplash.com/photo-1585515320310-259814833e62?w=800&q=80",single:true,badge:"Black Friday Sale | Live Now"},
+{bg:"bg-[#2B7CD3]",title:"Starting ₹259<br>Camera Accessories",sub:"",img1:"https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=400&q=80",img2:"https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=400&q=80",img3:"https://images.unsplash.com/photo-1495707902641-75cac588d2e9?w=400&q=80",img4:"https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=400&q=80",badge:""},
+{bg:"bg-[#E4002B]",title:"Win up to<br>₹300 back",sub:"FUN ZONE",img1:"https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=800&q=80",single:true,badge:"*Terms & conditions apply"},
+{bg:"bg-[#FF8A00]",title:"Starting ₹899<br>Flasks & boxes",sub:"Top Brands | Great Prices",img1:"https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=800&q=80",single:true,badge:"Black Friday Sale | Live Now"},
+{bg:"bg-[#E4002B]",title:"Starting ₹199<br>Laundry essentials",sub:"Bathla & more",img1:"https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?w=800&q=80",single:true,badge:"*T&C apply"}
 ];
-function getImgUrl(p){
-  if(p.imageUrl && p.imageUrl.startsWith("http") && !p.imageUrl.includes("placehold")) return p.imageUrl;
-  if(p.image && p.image.startsWith("http") && !p.image.includes("placehold")) return p.image;
-  if(p.img && p.img.startsWith("http") && !p.img.includes("placehold")) return p.img;
-
-  const n = (p.name||"").toLowerCase();
-  if(n.includes("tv")) return "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=500";
-  if(n.includes("washer")||n.includes("washing")||n.includes("washing machine")) return "https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=500";
-  if(n.includes("mixer")||n.includes("grinder")) return "https://images.unsplash.com/photo-1570222094114-d054a817e56b?w=500";
-  if(n.includes("laptop")||n.includes("aerobook")||n.includes("book")) return "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500";
-  if(n.includes("headphone")||n.includes("earbud")||n.includes("airdopes")||n.includes("watch")) return "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500";
-  if(n.includes("mobile")||n.includes("nova")||n.includes("galaxy")||n.includes("5g")) return "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=500";
-  if(n.includes("shoe")||n.includes("t-shirt")||n.includes("shirt")) return "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500";
-  if(n.includes("almond")||n.includes("chopper")) return "https://images.unsplash.com/photo-1508061253366-f7da158b6d46?w=500";
-
-  const CAT_IMG={
-    "Mobiles":"https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=500",
-    "Electronics":"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500",
-    "Appliances":"https://images.unsplash.com/photo-1570222094114-d054a817e56b?w=500",
-    "Home":"https://images.unsplash.com/photo-1589927986089-35812388d1f4?w=500",
-    "Fashion":"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500"
-  };
-  return CAT_IMG[p.category] || CAT_IMG[p.cat] || "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500";
+let products=[
+{id:"a1",name:"DJI Osmo Mobile 7 Gimbal Stabilizer for iPhone & Android, 3-Axis Gimbal | Built-in Tripod, Ultra-Light, ActiveTrack, 10hrs Use, Phone Charging",price:8999,old:12999,cat:"Electronics",tag:"Camera Accessories",brand:"DJI",img:"https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=800&q=80",imgs:IM("https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=800&q=80","https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=800&q=80","https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=800&q=80","https://images.unsplash.com/photo-1495707902641-75cac588d2e9?w=800&q=80"),deal:""},
+{id:"a2",name:"DJI RS 3 Mini, Camera Gimbal Stabilizer, Canon/Sony/Nikon/Fujifilm | 2 kg Tested Payload, Native Vertical Shooting, Bluetooth Shutter Control, 795g",price:24999,old:32999,cat:"Electronics",tag:"Camera Accessories",brand:"DJI",img:"https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=800&q=80",imgs:IM("https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=800&q=80","https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=800&q=80","https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=800&q=80","https://images.unsplash.com/photo-1495707902641-75cac588d2e9?w=800&q=80"),deal:""},
+{id:"a3",name:"Insta360 Flow 2 Pro Grey - AI Tracking Phone Gimbal, 200+ App Tracking, Multi-Person Tracking, 360º Pan Tracking, Built-in Tripod/Selfie Stick",price:14999,old:19999,cat:"Electronics",tag:"Camera Accessories",brand:"Insta360",img:"https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=800&q=80",imgs:IM("https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=800&q=80","https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=800&q=80","https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=800&q=80","https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=800&q=80"),deal:""},
+{id:"a4",name:"Digitek DSG-007F 3-Axis Smartphone Gimbal, Handheld Vlogging Stabilizer with 4 Creative Modes, Smooth Video Stabilization",price:4999,old:7999,cat:"Electronics",tag:"Camera Accessories",brand:"Digitek",img:"https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=800&q=80",imgs:IM("https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=800&q=80","https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=800&q=80","https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=800&q=80","https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=800&q=80"),deal:""},
+{id:"a5",name:"Slovic Pull Up Bar for Home for Kids & Adults [100 KG] | Anti-Skid Grip | No-Drill Installation Pull up Bar for Home",price:499,old:1499,cat:"Sports, Fitness & Outdoors",tag:"Trending",brand:"Slovic",img:"https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&q=80",imgs:IM("https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&q=80","https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&q=80","https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=80","https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=800&q=80"),deal:"67% off • Ends in 02:58:18"},
+{id:"a6",name:"Wakefit Standard Sleeping Pillow with Adjustable Height | 27 x 16 Inch | Soft & Fluffy Siliconized Hollow Fiber Fill",price:466,old:542,cat:"Home & Kitchen",tag:"Pillows",brand:"Wakefit",img:"https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?w=800&q=80",imgs:IM("https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?w=800&q=80","https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&q=80","https://images.unsplash.com/photo-1631049552057-403cdb8f0658?w=800&q=80","https://images.unsplash.com/photo-1540518614846-7eded433c457?w=800&q=80"),deal:"14% off • Limited time deal"},
+{id:"a7",name:"Good Monk Healthy 50+ Multivitamin for Senior Men & Women | Clinically Proven to Improve Energy, Immunity & Gut Health",price:325,old:420,cat:"Beauty",tag:"Health",brand:"Good Monk",img:"https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=800&q=80",imgs:IM("https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=800&q=80","https://images.unsplash.com/photo-1550572017-edd951b55104?w=800&q=80","https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=800&q=80","https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=800&q=80"),deal:"23% off • Limited time deal"},
+{id:"a8",name:"Bare Anatomy Anti-Hair Fall Shampoo | Sulphate & Paraben Free | 250 ml | Provides 5x Hair Fall Control | pH 4.6",price:439,old:484,cat:"Beauty",tag:"Makeup",brand:"Bare Anatomy",img:"https://images.unsplash.com/photo-1556228720-195a672e8a03?w=800&q=80",imgs:IM("https://images.unsplash.com/photo-1556228720-195a672e8a03?w=800&q=80","https://images.unsplash.com/photo-1526947425960-945c6e72858f?w=800&q=80","https://images.unsplash.com/photo-1571875257727-256c39da42af?w=800&q=80","https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=800&q=80"),deal:"9% off • Ends in 03:03:46"},
+{id:"a9",name:"Kindle Paperwhite | 16 GB, 6.8 inch, glare-free",price:16999,old:19999,cat:"Electronics",tag:"Bestselling Devices",brand:"Kindle",img:"https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=800&q=80",imgs:IM("https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=800&q=80","https://images.unsplash.com/photo-1512820790803-83ca734da794?w=800&q=80","https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=800&q=80","https://images.unsplash.com/photo-1524578271613-d550eacf6090?w=800&q=80"),deal:""},
+{id:"a10",name:"Echo Show 8 | 8 inch Smart Display with Alexa",price:13999,old:16999,cat:"Electronics",tag:"Bestselling Devices",brand:"Echo",img:"https://images.unsplash.com/photo-1543512214-318c7553f230?w=800&q=80",imgs:IM("https://images.unsplash.com/photo-1543512214-318c7553f230?w=800&q=80","https://images.unsplash.com/photo-1512446816042-444d641267d4?w=800&q=80","https://images.unsplash.com/photo-1589003077984-894e133dabab?w=800&q=80","https://images.unsplash.com/photo-1558089687-f282ffcbc126?w=800&q=80"),deal:""},
+{id:"a11",name:"Echo Spot | Smart Alarm Clock with Alexa",price:8499,old:9999,cat:"Electronics",tag:"Bestselling Devices",brand:"Echo",img:"https://images.unsplash.com/photo-1512446816042-444d641267d4?w=800&q=80",imgs:IM("https://images.unsplash.com/photo-1512446816042-444d641267d4?w=800&q=80","https://images.unsplash.com/photo-1543512214-318c7553f230?w=800&q=80","https://images.unsplash.com/photo-1589003077984-894e133dabab?w=800&q=80","https://images.unsplash.com/photo-1558089687-f282ffcbc126?w=800&q=80"),deal:""},
+{id:"a12",name:"Fire TV Cube | 4K Ultra HD Streaming",price:12999,old:15999,cat:"Electronics",tag:"Bestselling Devices",brand:"Fire TV",img:"https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=800&q=80",imgs:IM("https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=800&q=80","https://images.unsplash.com/photo-1593784991095-a205069470b6?w=800&q=80","https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&q=80","https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=800&q=80"),deal:""},
+{id:"a13",name:"Xiaomi QLED TV 55 inch 4K | Exclusive",price:34999,old:59999,cat:"Electronics",tag:"Latest TVs",brand:"Xiaomi",img:"https://images.unsplash.com/photo-1593784991095-a205069470b6?w=800&q=80",imgs:IM("https://images.unsplash.com/photo-1593784991095-a205069470b6?w=800&q=80","https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=800&q=80","https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&q=80","https://images.unsplash.com/photo-1593784991095-a205069470b6?w=800&q=80"),deal:""},
+{id:"a14",name:"Samsung QLED TV 55 inch 4K",price:54999,old:79999,cat:"Electronics",tag:"Latest TVs",brand:"Samsung",img:"https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=800&q=80",imgs:IM("https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=800&q=80","https://images.unsplash.com/photo-1593784991095-a205069470b6?w=800&q=80","https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&q=80","https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=800&q=80"),deal:""},
+{id:"a15",name:"Boat Wireless Headphones | Starting ₹349 | Truly Wireless Earbuds",price:349,old:999,cat:"Electronics",tag:"Wireless",brand:"Boat",img:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&q=80",imgs:IM("https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&q=80","https://images.unsplash.com/photo-1484704849700-f032a568e944?w=800&q=80","https://images.unsplash.com/photo-1583394838336-acd977736f90?w=800&q=80","https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=800&q=80"),deal:"Starting ₹149"},
+{id:"p1",name:"OTEK 330A Air Purifier, H-13 & Active Carbon Filter, Real-Time AQI Display, UV-C & Negative Ions, Covers Up to 280 sq.ft., Removes 99.97% Virus & Dust, 4 Speed Fan, Sleep Mode",price:4899,old:11990,cat:"Electronics",tag:"1 Pack",brand:"OTEK",img:"https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=800&q=80",imgs:IM("https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=800&q=80","https://images.unsplash.com/photo-1585421514738-01798e348b17?w=800&q=80","https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=800&q=80","https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=800&q=80"),deal:""},
+{id:"p2",name:"Hammer TWS Airflow Neo Earbuds, Grey",price:599,old:2499,cat:"Electronics",tag:"80 Hrs",brand:"Hammer",img:"https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=800&q=80",imgs:IM("https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=800&q=80","https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&q=80","https://images.unsplash.com/photo-1583394838336-acd977736f90?w=800&q=80","https://images.unsplash.com/photo-1484704849700-f032a568e944?w=800&q=80"),deal:"Buy for ₹509"},
+{id:"p3",name:"Pigeon 1800 W Induction Cooktop Push Button (Black, Prime)",price:1499,old:2895,cat:"Home & Kitchen",tag:"1 Pack",brand:"Pigeon",img:"https://images.unsplash.com/photo-1585515320310-259814833e62?w=800&q=80",imgs:IM("https://images.unsplash.com/photo-1585515320310-259814833e62?w=800&q=80","https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=800&q=80","https://images.unsplash.com/photo-1565538810643-b5bdb714032a?w=800&q=80","https://images.unsplash.com/photo-1585515320310-259814833e62?w=800&q=80"),deal:"Buy for ₹1349"},
+{id:"p4",name:"Portronics Conch Theta C in Ear Type C Wired Earphones with in Line HD Mic, Powerful Audio, 14.2mm Driver",price:297,old:799,cat:"Electronics",tag:"1 Pack",brand:"Portronics",img:"https://images.unsplash.com/photo-1484704849700-f032a568e944?w=800&q=80",imgs:IM("https://images.unsplash.com/photo-1484704849700-f032a568e944?w=800&q=80","https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&q=80","https://images.unsplash.com/photo-1583394838336-acd977736f90?w=800&q=80","https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=800&q=80"),deal:""},
+{id:"p5",name:"Kratos Impulse pro Bluetooth Neckband with 13 mm Drivers, 30 Hours Playtime, Type C Fast Charging, Voice Assistant and IPX4 Water Resistant, Black",price:169,old:1199,cat:"Electronics",tag:"1 Pack",brand:"Kratos",img:"https://images.unsplash.com/photo-1608156639585-b3a032ef9689?w=800&q=80",imgs:IM("https://images.unsplash.com/photo-1608156639585-b3a032ef9689?w=800&q=80","https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&q=80","https://images.unsplash.com/photo-1484704849700-f032a568e944?w=800&q=80","https://images.unsplash.com/photo-1583394838336-acd977736f90?w=800&q=80"),deal:"Limited Time Deal"},
+{id:"p6",name:"Longway Kwid Light Weight Non-Stick Teflon Coated Dry Iron, Electric Iron for Clothes | 2 Years Warranty (1100 Watt, Black)",price:429,old:879,cat:"Home & Kitchen",tag:"1 Pack",brand:"Longway",img:"https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?w=800&q=80",imgs:IM("https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?w=800&q=80","https://images.unsplash.com/photo-1489274495757-95c7c837b101?w=800&q=80","https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?w=800&q=80","https://images.unsplash.com/photo-1489274495757-95c7c837b101?w=800&q=80"),deal:""},
+{id:"p7",name:"Umake 65W 4 IN 1 Cable | USB-A to Lightning | Braided, Tangle-Free & Durable | Fast Charging & Data Sync",price:149,old:1999,cat:"Electronics",tag:"1 Pack",brand:"Umake",img:"https://images.unsplash.com/photo-1615526675159-e248c3021d3f?w=800&q=80",imgs:IM("https://images.unsplash.com/photo-1615526675159-e248c3021d3f?w=800&q=80","https://images.unsplash.com/photo-1588508065123-287b28e013da?w=800&q=80","https://images.unsplash.com/photo-1615526675159-e248c3021d3f?w=800&q=80","https://images.unsplash.com/photo-1588508065123-287b28e013da?w=800&q=80"),deal:""},
+{id:"p8",name:"Apple 20 W Adapter, Type-C, Fast & Efficient Charging, Compatible with iPhone 17, 16, 15, 14, 13, 12, 11, SE & USB-C devices, White",price:1499,old:2190,cat:"Electronics",tag:"1 Pack",brand:"Apple",img:"https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=800&q=80",imgs:IM("https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=800&q=80","https://images.unsplash.com/photo-1615526675159-e248c3021d3f?w=800&q=80","https://images.unsplash.com/photo-1588508065123-287b28e013da?w=800&q=80","https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=800&q=80"),deal:"Buy for ₹1349"},
+{id:"p9",name:"Reconnect 10000 mAh 22.5 W Power Bank, Black, RAPBB1013",price:499,old:2999,cat:"Electronics",tag:"10000 mAh",brand:"Reconnect",img:"https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=800&q=80",imgs:IM("https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=800&q=80","https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=800&q=80","https://images.unsplash.com/photo-1615526675159-e248c3021d3f?w=800&q=80","https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=800&q=80"),deal:"Limited Time Deal"},
+{id:"p10",name:"Sepla Stainless Steel Oil Pourer 1050ml with Handle",price:191,old:799,cat:"Home & Kitchen",tag:"1 Pack",brand:"Sepla",img:"https://images.unsplash.com/photo-1585421514738-01798e348b17?w=800&q=80",imgs:IM("https://images.unsplash.com/photo-1585421514738-01798e348b17?w=800&q=80","https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=800&q=80","https://images.unsplash.com/photo-1585515320310-259814833e62?w=800&q=80","https://images.unsplash.com/photo-1585421514738-01798e348b17?w=800&q=80"),deal:""},
+{id:"p11",name:"HELLCAT Boys Dress Clothing Set Combo with Tshirts & Shorts - Pack 1",price:239,old:1499,cat:"Fashion",tag:"Black",brand:"HELLCAT",img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800&q=80",imgs:IM("https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800&q=80","https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=800&q=80","https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=800&q=80","https://images.unsplash.com/photo-1578932750294-f5075e85f44a?w=800&q=80"),deal:""},
+{id:"p12",name:"DERMATOUCH Bright & Even Tone Face Wash with Niacinamide, Vitamin E and Kojic Acid | 70g",price:164,old:279,cat:"Beauty",tag:"70 g",brand:"DERMATOUCH",img:"https://images.unsplash.com/photo-1556228720-195a672e8a03?w=800&q=80",imgs:IM("https://images.unsplash.com/photo-1556228720-195a672e8a03?w=800&q=80","https://images.unsplash.com/photo-1526947425960-945c6e72858f?w=800&q=80","https://images.unsplash.com/photo-1571875257727-256c39da42af?w=800&q=80","https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=800&q=80"),deal:""},
+{id:"p13",name:"LEE COOPER Women High-Rise Straight Jeans with Patch Embroidery",price:413.82,old:2299,cat:"Fashion",tag:"28",brand:"LEE COOPER",img:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=800&q=80",imgs:IM("https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=800&q=80","https://images.unsplash.com/photo-1542272604-787c3835535d?w=800&q=80","https://images.unsplash.com/photo-1475178626620-a4d074967452?w=800&q=80","https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=800&q=80"),deal:""},
+{id:"p14",name:"Aashirvaad Shudh Chakki Atta - 10kg",price:499,old:650,cat:"Grocery & Gourmet Foods",tag:"10 kg",brand:"Aashirvaad",img:"https://images.unsplash.com/photo-1627485937980-221c88ac04f9?w=800&q=80",imgs:IM("https://images.unsplash.com/photo-1627485937980-221c88ac04f9?w=800&q=80","https://images.unsplash.com/photo-1586201375761-83865001e31c?w=800&q=80","https://images.unsplash.com/photo-1627485937980-221c88ac04f9?w=800&q=80","https://images.unsplash.com/photo-1586201375761-83865001e31c?w=800&q=80"),deal:""},
+{id:"p15",name:"iPhone 15 Pro - 128GB, Titanium",price:129999,old:149999,cat:"Mobiles",tag:"128GB",brand:"Apple",img:"https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=800&q=80",imgs:IM("https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=800&q=80","https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=800&q=80","https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?w=800&q=80","https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=800&q=80"),deal:""}
+];
+let custom=JSON.parse(localStorage.getItem('jsr_custom')||'[]');custom.forEach((p,i)=>products.unshift({id:"c"+i,name:p.name,price:p.price,old:p.old||p.price*1.3,cat:p.cat,tag:p.wt||"1 Pack",brand:"JSRMart",img:p.img,imgs:[p.img,p.img,p.img,p.img],deal:""}));
+let amzMenu=["☰ All","Amazon Pay","Mobiles","Flights","Today's Deals","Coupons","New Releases","Bestsellers","Fashion","Electronics","Computers","Books","Kindle eBooks","Home & Kitchen","Customer Service","Sports, Fitness & Outdoors","Video Games","Baby","Pet Supplies","Car & Motorbike","Custom Products","Fresh","Grocery & Gourmet Foods","Toys & Games","Gift Cards","Audible","Home Improvement","Beauty & Personal Care","Prime","Subscribe & Save","AmazonBasics"];
+let banks=[
+{t:"Upto 15000 Instant Off",s:"With Kotak Mahindra Bank Credit Cards",d:"30th Nov 2026"},
+{t:"Upto Rs.5000 Off.",s:"Rs.5,000 off on iPhone 17 Pro/Pro Max/Air with HDFC Cards",d:"30th Nov 2026"},
+{t:"Flat 15% off up to Rs.150",s:"Min. order Rs.599 with IDBI Debit & Credit Cards.",d:"31st March 2027"},
+{t:"Assured Rs.5-50 Cashback",s:"On orders above Rs.299 via Kotak811 App.",d:"30th Nov 2026"},
+{t:"Flat Rs.50 Cashback",s:"Pay using the BHIM App.",d:"30th Nov 2026"},
+{t:"Rs.10-100 Assured Cashback",s:"Via Scratch Card on MobiKwik UPI on JSRMart.",d:"30th Nov 2026"},
+{t:"Flat Rs.100 Cashback",s:"On first Paytm payment.",d:"31st Dec 2026"},
+{t:"Up to Rs.300 Cashback",s:"Pay with RuPay Credit Card on Paytm UPI.",d:"30th Nov 2026"}
+];
+let activeCat="All", cart={}, curImgIdx=0;
+function askPin(){let p=prompt("Enter Pincode","831020"); if(p) alert("Delivering to Jamshedpur "+p+" updated!");}
+function setCat(c){activeCat=c; render();}
+function scrollHero(d){document.getElementById('heroRow').scrollBy({left:d*300,behavior:'smooth'})}
+function orderOnWhatsApp(){
+ let items=Object.keys(cart).map(id=>{let p=products.find(x=>x.id==id);return p?`${p.name} x ${cart[id]} = ₹${p.price*cart[id]}`:""}).filter(Boolean).join("%0A");
+ let total=Object.keys(cart).reduce((s,id)=>{let p=products.find(x=>x.id==id);return s+(p?p.price*cart[id]:0)},0);
+ if(!items){alert("Cart empty hai! Pehle product Add karo.");return}
+ let addr=document.getElementById('addr').value||"";
+ let msg=`Hi JSRMart! Mujhe order karna hai:%0A%0A${items}%0A%0ATotal: ₹${total}%0AAddress: ${encodeURIComponent(addr)}%0APayment: ${document.getElementById('payMethod').value}`;
+ window.open("https://wa.me/919122068042?text="+msg,"_blank");
 }
-async function loadBackend(){try{const r=await fetch(API+"/api/products");if(!r.ok)throw 0;const d=await r.json();if(!d||!d.length)throw 0;PRODUCTS=d.map((p,i)=>({id:p.id||i+1,name:p.name||"Product",cat:p.category||p.cat||"Mobiles",price:Number(p.price)||999,mrp:Number(p.mrp)||Math.round((Number(p.price)||999)*1.3),stock:p.stock===undefined?10:Number(p.stock),img:getImgUrl(p)}))}catch(e){PRODUCTS=FALLBACK_PRODUCTS}initPage()}
-function cardHTML(p){const disc=p.mrp>p.price?Math.round(((p.mrp-p.price)/p.mrp)*100):0;const safe="https://placehold.co/600x400?text="+encodeURIComponent(p.cat);const out=p.stock<=0;return `<div class="card tilt ${out?'out-of-stock':''}">${disc?`<span class="off-tag">${disc}% OFF</span>`:""}${out?`<span class="off-tag" style="background:#333">OUT OF STOCK</span>`:""}<img src="${p.img}" onerror="this.onerror=null;this.src='${safe}'"><h4>${p.name}</h4><div class="price-row"><div><b>₹${p.price.toLocaleString()}</b><s>₹${p.mrp.toLocaleString()}</s></div><button class="add-pill" ${out?'disabled style="background:#999"':''} onclick="addToCart('${p.id}')">${out?'Sold Out':'Add'}</button></div></div>`}
-function initPage(){const cats=[...new Set(PRODUCTS.map(p=>p.cat))];const tiles=cats.slice(0,4).map(c=>PRODUCTS.find(p=>p.cat===c)).filter(Boolean);document.getElementById("heroTiles").innerHTML=tiles.map(x=>`<div class="h-tile" onclick="filterCat('${x.cat}')"><h4>${x.cat}</h4><img src="${x.img}" onerror="this.onerror=null;this.src='https://placehold.co/600x400?text=${x.cat}'"><span>From ₹${x.price}</span></div>`).join("");document.getElementById("promoBanners").innerHTML=tiles.slice(0,3).map(b=>`<div class="p-ban" onclick="filterCat('${b.cat}')"><div><small>PREMIUM DEAL</small><h3>${b.cat} Deals<br>From ₹${b.price}</h3><button>Shop Now</button></div><img src="${b.img}"></div>`).join("");document.getElementById("smartRow").innerHTML=PRODUCTS.slice(0,8).map(cardHTML).join("");document.getElementById("dailyRow").innerHTML=PRODUCTS.slice(-8).map(cardHTML).join("");document.getElementById("brandCircles").innerHTML=["HP","ONEPLUS","SAMSUNG","PORTRONICS","boAt","REALME"].map(b=>`<div class="b-circ" onclick="filterCat('All')">${b}</div>`).join("");document.getElementById("zoneSec").innerHTML=`<div class="sec-title"><h2>Shop By Category Zone</h2></div><div class="zone-grid">${tiles.map(p=>`<div class="z-card" onclick="filterCat('${p.cat}')"><div class="z-img"><img src="${p.img}"></div><span>${p.cat}</span></div>`).join("")}</div>`;document.getElementById("megaMenu").innerHTML=cats.map(c=>`<div><h4>${c}</h4><p onclick="filterCat('${c}');toggleMega()">All ${c}</p></div>`).join("");renderAll();updateCartCount();initTilt()}
-function filterCat(c,b){currentCat=c;if(b){document.querySelectorAll("#navRow button").forEach(x=>x.classList.remove("active"));b.classList.add("active")}document.getElementById("gridTitle").innerText=c==="All"?"All Products":c;renderAll();document.getElementById("dealsSec")?.scrollIntoView({behavior:"smooth"})}
-function renderAll(){const q=(document.getElementById("searchInput")?.value||"").toLowerCase();const s=document.getElementById("sortSel")?.value||"featured";let l=PRODUCTS.filter(p=>(currentCat==="All"||p.cat===currentCat)&&p.name.toLowerCase().includes(q));if(s==="low")l.sort((a,b)=>a.price-b.price);if(s==="high")l.sort((a,b)=>b.price-a.price);document.getElementById("productGrid").innerHTML=l.length?l.map(cardHTML).join(""):"<p style='padding:30px;text-align:center'>Koi product nahi mila.</p>";initTilt()}
-function addToCart(id){const p=PRODUCTS.find(x=>String(x.id)===String(id));if(!p)return;if(p.stock<=0)return alert("Out of Stock hai!");const f=cart.find(c=>String(c.id)===String(id));if(f){if(f.qty>=p.stock)return alert("Sirf "+p.stock+" piece stock me hai!");f.qty++}else cart.push({...p,qty:1});updateCartCount();showToast("✓ "+p.name.slice(0,25)+" added")}
-function showToast(t){const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1500)}
-function updateCartCount(){document.getElementById("cartCount").innerText=cart.reduce((s,i)=>s+i.qty,0)}
-function changeQty(idx,delta){cart[idx].qty+=delta;if(cart[idx].qty<=0)cart.splice(idx,1);updateCartCount();openCart()}
-function removeFromCart(idx){cart.splice(idx,1);updateCartCount();openCart()}
-function getTotals(){const total=cart.reduce((s,i)=>s+i.price*i.qty,0);const discount=appliedCoupon==="JSR10"?Math.round(total*0.10):0;const delivery=total-discount>=999||total===0?0:49;return{total,discount,delivery,payable:total-discount+delivery}}
-function applyCoupon(){const v=(document.getElementById("couponInput")?.value||"").trim().toUpperCase();if(v==="JSR10"){appliedCoupon="JSR10";alert("✅ JSR10 lag gaya! 10% OFF")}else if(v===""){appliedCoupon=""}else{appliedCoupon="";alert("❌ Galat coupon")}openCart()}
-function toggleMega(){document.getElementById("megaMenu")?.classList.toggle("open")}
-function openCart(){const{total,discount,delivery,payable}=getTotals();document.getElementById("cartTotal").innerText="₹"+payable.toLocaleString();document.getElementById("cartItems").innerHTML=cart.length?cart.map((c,idx)=>`<div class="c-item" style="display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee"><span style="flex:1">${c.name}<br><small>₹${c.price} x ${c.qty}</small></span><span><button onclick="changeQty(${idx},-1)">-</button> <b>${c.qty}</b> <button onclick="changeQty(${idx},1)">+</button></span><b>₹${(c.price*c.qty).toLocaleString()}</b><button onclick="removeFromCart(${idx})">✕</button></div>`).join("")+`<div style="padding:12px 0;display:flex;gap:8px"><input id="couponInput" placeholder="Coupon: JSR10" value="${appliedCoupon}" style="flex:1"><button onclick="applyCoupon()" style="padding:8px 14px;border-radius:8px;background:#111;color:#fff">Apply</button></div><div style="font-size:14px;line-height:1.8"><div style="display:flex;justify-content:space-between"><span>Total</span><span>₹${total.toLocaleString()}</span></div>${discount?`<div style="display:flex;justify-content:space-between;color:green"><span>JSR10 Discount</span><span>-₹${discount.toLocaleString()}</span></div>`:""}<div style="display:flex;justify-content:space-between"><span>Delivery</span><span>${delivery===0?'FREE':'₹'+delivery}</span></div></div>`:"<p style='padding:20px;text-align:center;color:#777'>Cart khaali hai</p>";document.getElementById("cartModal")?.classList.add("open")}
-function toggleCartDrawer(){openCart()}
-function openAuth(){document.getElementById("authModal")?.classList.add("open")}
-function closeModals(){document.querySelectorAll(".modal-bg").forEach(m=>m.classList.remove("open"))}
-function doLogin(){const e=document.getElementById("loginEmail")?.value.trim();const p=document.getElementById("loginPass")?.value.trim();if(!e||!p||p.length<4)return alert("Email aur 4 char ka password daalo");localStorage.setItem("jsr_user",e);document.getElementById("authBtn").innerText="👤 "+e.split("@")[0];alert("Welcome "+e.split("@")[0]+"!");closeModals()}
-function openOrders(){const o=JSON.parse(localStorage.getItem("jsr_orders")||"[]");document.getElementById("ordersList").innerHTML=o.length?o.map((x,i)=>`<div style="border:1px solid #eee;border-radius:10px;padding:12px;margin-bottom:10px"><b>Order #${o.length-i}</b> • ${x.date}<br><small>${x.items.map(y=>y.name+" x"+y.qty).join(", ")}</small><br><b>Total: ₹${x.payable.toLocaleString()}</b> • <span style="color:green">${x.status}</span></div>`).join(""):"<p style='padding:20px;text-align:center'>Abhi koi order nahi hai</p>";document.getElementById("ordersModal")?.classList.add("open")}
-async function placeOrder(){if(!cart.length)return alert("Cart khaali hai!");const{total,discount,delivery,payable}=getTotals();const name=prompt("Apna Naam daalo:")||"Customer";const address=prompt("Delivery Address (Pardih / Jamshedpur):")||"Pardih, Jharkhand 832401";const text=`*🛍️ NEW ORDER - JSR MART*%0A%0A👤 *Naam:* ${encodeURIComponent(name)}%0A📍 *Address:* ${encodeURIComponent(address)}%0A----------------%0A`+cart.map(c=>`• ${encodeURIComponent(c.name)} x ${c.qty} = ₹${(c.price*c.qty).toLocaleString()}`).join("%0A")+`%0A----------------%0A Total: ₹${total.toLocaleString()}%0A`+(discount?`Discount (JSR10): -₹${discount.toLocaleString()}%0A`:"")+`Delivery: ${delivery===0?'FREE':'₹'+delivery}%0A*Payable: ₹${payable.toLocaleString()}*`;try{await fetch(API+"/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({items:cart,total,discount,delivery,payable,name,address})})}catch(e){}const orders=JSON.parse(localStorage.getItem("jsr_orders")||"[]");orders.unshift({items:cart,total,discount,delivery,payable,name,address,date:new Date().toLocaleString("en-IN"),status:"Placed - WhatsApp pe bheja gaya"});localStorage.setItem("jsr_orders",JSON.stringify(orders));window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`,"_blank");cart=[];appliedCoupon="";updateCartCount();closeModals();alert("✅ Order WhatsApp pe bhej diya!")}
-function initTilt(){document.querySelectorAll(".tilt").forEach(card=>{if(card.dataset.tilt)return;card.dataset.tilt="1";card.addEventListener("mousemove",e=>{const r=card.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5;const y=(e.clientY-r.top)/r.height-.5;card.style.transform=`perspective(800px) rotateY(${x*8}deg) rotateX(${-y*8}deg) translateY(-4px)`});card.addEventListener("mouseleave",()=>{card.style.transform="perspective(800px) rotateY(0) rotateX(0)"})})}
-(function(){const c=document.getElementById("heroCanvas");if(!c)return;const ctx=c.getContext("2d");let w,h,pts=[];function resize(){w=c.width=c.parentElement.offsetWidth;h=c.height=c.parentElement.offsetHeight}window.addEventListener("resize",resize);resize();for(let i=0;i<25;i++)pts.push({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.7,vy:(Math.random()-.5)*.7,r:Math.random()*2+1});function loop(){ctx.clearRect(0,0,w,h);pts.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle="rgba(201,168,106,.6)";ctx.fill()});requestAnimationFrame(loop)}loop()})();
-loadBackend();
-</script>
-</body>
-</html>
+function cardHTML(p){
+ let qty=cart[p.id]||0; let off=Math.round((1-p.price/p.old)*100);
+ return `<div class="bg-white rounded-lg overflow-hidden flex flex-col card"><div class="relative cursor-pointer group" onclick="openDetail('${p.id}')"><img src="${p.img}" loading="lazy" class="w-full h-[180px] object-cover"><span class="absolute top-2 left-2 bg-[#CC0C39] text-white text-[11px] font-bold px-2 py-0.5 rounded">${off}% off</span><span class="absolute bottom-2 right-2 bg-black/70 text-white text-[10px] px-2 py-0.5 rounded">4 Images • Click to View</span></div>
+ <div class="p-3 flex flex-col flex-1"><h3 class="text-[13px] leading-tight line2 cursor-pointer" onclick="openDetail('${p.id}')">${p.name}</h3>
+ <div class="flex gap-1 mt-2">${(p.imgs||[p.img]).map((im,i)=>`<img src="${im}" onclick="openDetail('${p.id}',${i})" class="w-8 h-8 object-cover rounded border cursor-pointer" title="Image ${i+1}">`).join('')}</div>
+ <div class="flex items-center gap-2 mt-2">${qty===0?`<button onclick="changeQty('${p.id}',1)" class="bg-[#FFD814] px-5 py-1 rounded-full font-bold text-[13px]">Add</button>`:`<div class="flex items-center gap-2 bg-[#FFD814] rounded-full px-2 py-1"><button onclick="changeQty('${p.id}',-1)" class="px-2 font-black">-</button><b>${qty}</b><button onclick="changeQty('${p.id}',1)" class="px-2 font-black">+</button></div>`}<span class="text-[12px] text-gray-500">${p.tag}</span></div>
+ <p class="mt-2"><b class="text-[18px]">₹${Number(p.price).toLocaleString('en-IN')}</b> <s class="text-gray-400 text-[12px]">₹${Number(p.old).toLocaleString('en-IN')}</s></p>
+ <p class="text-[12px]"><span class="bg-[#CC0C39] text-white px-1 rounded text-[11px]">${off}% off</span> ${p.deal?`<span class="text-[#CC0C39] font-bold ml-1">${p.deal}</span>`:''}</p>
+ </div></div>`;
+}
+function section(title, list){ if(!list.length) return ""; return `<div class="bg-white rounded-lg p-3 mt-3"><div class="flex justify-between items-center"><h2 class="font-bold text-[18px]">${title}</h2><span class="text-[20px] cursor-pointer">›</span></div><div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-3">${list.map(cardHTML).join('')}</div></div>`; }
+function render(){
+ document.getElementById('amzMenu').innerHTML=amzMenu.map(m=>`<button onclick="setCat('${m}')" class="shrink-0 hover:border hover:border-white px-1">${m}</button>`).join('');
+ document.getElementById('heroRow').innerHTML=heroCards.map(h=>`<div class="${h.bg} text-white rounded-lg shrink-0 w-[300px] md:w-[340px] p-4 snap-start relative overflow-hidden"><h2 class="text-[28px] font-black leading-none">${h.title}</h2><p class="text-[12px] opacity-80 mt-1">${h.sub}</p>${h.single?`<img src="${h.img1}" class="w-full h-[180px] object-cover rounded-lg mt-3">`:`<div class="grid grid-cols-2 gap-2 mt-3"><img src="${h.img1}" class="h-[90px] w-full object-cover rounded bg-white"><img src="${h.img2}" class="h-[90px] w-full object-cover rounded bg-white"><img src="${h.img3}" class="h-[90px] w-full object-cover rounded bg-white"><img src="${h.img4}" class="h-[90px] w-full object-cover rounded bg-white"></div>`}<p class="text-[11px] mt-2 bg-black/20 rounded px-2 py-1 inline-block">${h.badge||'Black Friday Sale | Live Now'}</p><p class="text-[10px] mt-1 opacity-70">*T&C apply • Up to 10% Instant Discount*</p></div>`).join('');
+ document.getElementById('bankRow').innerHTML=banks.map(b=>`<div class="border rounded-lg p-3"><b class="text-[13px]">${b.t}</b><p class="text-[12px] text-gray-500 mt-1">${b.s}</p><p class="text-[11px] text-red-500 mt-1">${b.d}</p></div>`).join('');
+ let q=document.getElementById('searchBox').value.toLowerCase();
+ let filtered=products.filter(p=>(activeCat==="All"||p.cat===activeCat||p.cat.includes(activeCat)||activeCat.includes(p.cat))&&p.name.toLowerCase().includes(q));
+ let elec=filtered.filter(p=>p.cat==="Electronics");
+ let home=filtered.filter(p=>p.cat==="Home & Kitchen");
+ let fash=filtered.filter(p=>p.cat==="Fashion");
+ document.getElementById('sections').innerHTML=
+  section("Trending Deals under ₹999", filtered.filter(p=>p.price<999).slice(0,4))+
+  `<div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3"><div class="bg-white rounded-lg p-3"><h2 class="font-bold text-[18px]">All under ₹499 | Fashion, home & more ›</h2><div class="grid grid-cols-2 gap-2 mt-2"><div class="bg-[#E4002B] rounded-lg p-3 text-center text-white"><div class="text-[28px] font-black">Under<br><span class="text-[#FFD814] text-[36px]">₹99</span></div><p class="text-[12px] mt-1">Mega savings</p></div><div class="bg-[#E4002B] rounded-lg p-3 text-center text-white"><div class="text-[28px] font-black">Under<br><span class="text-[#FFD814] text-[36px]">₹199</span></div><p class="text-[12px] mt-1">Budget buys</p></div></div></div><div class="bg-white rounded-lg p-3"><h2 class="font-bold text-[18px]">Lowest prices on JSRMart + Extra 15% cashback ›</h2><div class="grid grid-cols-2 gap-2 mt-2"><div><img src="https://images.unsplash.com/photo-1585421514738-01798e348b17?w=400&q=80" class="h-[100px] w-full object-cover rounded"><p class="text-[12px] mt-1">Closet organizers • <b>Under ₹299</b></p></div><div><img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?w=400&q=80" class="h-[100px] w-full object-cover rounded"><p class="text-[12px] mt-1">Home decor • <b>Starting ₹99</b></p></div></div></div></div>`+
+  section("Starting ₹259 | Camera Accessories", filtered.filter(p=>p.tag==="Camera Accessories"))+
+  section("Bestselling Devices", filtered.filter(p=>p.tag==="Bestselling Devices"))+
+  section("Latest TVs from your favourite brands | Exclusive", filtered.filter(p=>p.tag==="Latest TVs"))+
+  section("Starting ₹149 | Headphones from most loved brands", elec.slice(0,4))+
+  section("Under ₹499 | Best of home products", home.slice(0,4))+
+  section("Electronics Offers - JioMart Style", elec.slice(0,8))+
+  section("Home & Kitchen", home.slice(0,8))+
+  section("Fashion Classics", fash.slice(0,8))+
+  section("All Products", filtered);
+}
+function openDetail(id, imgIdx=0){
+ let p=products.find(x=>x.id==id);if(!p)return;curImgIdx=imgIdx;
+ let imgs=p.imgs||[p.img];
+ document.getElementById('detailContent').innerHTML=`
+ <div class="p-4">
+  <div class="flex justify-between items-start"><span class="bg-green-100 text-green-700 text-[11px] px-2 py-1 rounded-full font-bold">✅ In Stock • ${p.brand}</span><button onclick="closeDetail()" class="text-[22px]">✕</button></div>
+  <div class="grid md:grid-cols-2 gap-4 mt-3">
+   <div>
+    <img id="mainImg" src="${imgs[curImgIdx]}" class="w-full h-[300px] object-cover rounded-lg">
+    <div class="flex gap-2 mt-2">${imgs.map((im,i)=>`<img src="${im}" onclick="switchImg('${p.id}',${i})" class="thumb ${i===curImgIdx?'active':''} w-[70px] h-[70px] object-cover rounded-lg cursor-pointer" title="View ${i+1} - ${['Front View','Side View','Back View','Zoom View'][i]}">`).join('')}</div>
+    <p class="text-[11px] text-gray-500 mt-1">👆 Photo pe click karo - Front / Side / Back / Zoom</p>
+   </div>
+   <div>
+    <p class="text-[12px] text-[#007185] font-bold">${p.brand} • ${p.cat} • ${p.tag}</p>
+    <h2 class="text-[18px] font-bold leading-tight mt-1">${p.name}</h2>
+    <p class="text-[13px] mt-1">⭐ 4.5 • 1,234 Ratings • 4 Images Available</p>
+    <p class="mt-2">Deal Price: <b class="text-[24px]">₹${Number(p.price).toLocaleString('en-IN')}</b> <s class="text-gray-400">₹${Number(p.old).toLocaleString('en-IN')}</s> <span class="bg-[#CC0C39] text-white text-[11px] px-2 py-0.5 rounded font-bold">${Math.round((1-p.price/p.old)*100)}% off</span></p>
+    ${p.deal?`<p class="text-[#CC0C39] font-bold text-[13px] mt-1">${p.deal}</p>`:''}
+    <div class="mt-3 bg-gray-50 rounded-lg p-3 text-[13px]"><b>Product Details:</b><br>• Brand: ${p.brand}<br>• Variant: ${p.tag}<br>• Delivery: Delivery Before 1:00 PM, Jamshedpur 831020<br>• Return: 7 Days Easy Return | Payment: COD, UPI, Card<br>• Images: Front, Side, Back, Zoom - 4 Views<br>• Call / WhatsApp: <b>9122068042</b></div>
+    <div class="mt-3 flex gap-2"><button onclick="changeQty('${p.id}',1);closeDetail()" class="flex-1 bg-[#FFD814] py-3 rounded-full font-black">Add to Cart</button><button onclick="changeQty('${p.id}',1);closeDetail();toggleCart(true)" class="flex-1 bg-[#FF9900] py-3 rounded-full font-black">Buy Now →</button></div>
+    <a href="https://wa.me/919122068042?text=Hi! Mujhe ${encodeURIComponent(p.name)} chahiye. Price ₹${p.price}" target="_blank" class="block text-center mt-2 bg-[#25D366] text-white py-2.5 rounded-full font-bold text-[13px]">💬 WhatsApp pe Puchho - 9122068042</a>
+    <a href="tel:9122068042" class="block text-center mt-2 border border-[#007185] text-[#007185] py-2.5 rounded-full font-bold text-[13px]">📞 Call Karo - 9122068042</a>
+   </div>
+  </div>
+ </div>`;
+ document.getElementById('detailModal').classList.remove('hidden')
+}
+function switchImg(id,i){ openDetail(id,i); }
+function closeDetail(){document.getElementById('detailModal').classList.add('hidden')}
+function changeQty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];updateCart();render()}
+function updateCart(){let c=Object.values(cart).reduce((a,b)=>a+b,0);document.getElementById('cartBadge').innerText=c;renderCart()}
+function renderCart(){let items=Object.keys(cart).map(id=>{let p=products.find(x=>x.id==id);if(!p)return"";let q=cart[id];return `<div class="flex gap-2 items-center"><img src="${p.img}" class="w-14 h-14 rounded object-cover"><div class="flex-1"><b class="text-[13px] line2">${p.name}</b><p>₹${p.price} x ${q} = <b>₹${p.price*q}</b></p></div><button onclick="changeQty('${id}',-1)" class="bg-gray-100 px-2 rounded">-</button></div>`}).join('')||"Cart is empty";document.getElementById('cartItems').innerHTML=items;let total=Object.keys(cart).reduce((s,id)=>{let p=products.find(x=>x.id==id);return s+(p?p.price*cart[id]:0)},0),save=Object.keys(cart).reduce((s,id)=>{let p=products.find(x=>x.id==id);return s+(p?(p.old-p.price)*cart[id]:0)},0);document.getElementById('totalTxt').innerText="₹"+total.toLocaleString('en-IN');document.getElementById('saveTxt').innerText="₹"+save.toLocaleString('en-IN')}
+function toggleCart(o){document.getElementById('drawer').classList.toggle('hidden',!o);if(o)renderCart()}
+function checkout(){let total=Object.keys(cart).reduce((s,id)=>{let p=products.find(x=>x.id==id);return s+(p?p.price*cart[id]:0)},0);if(total===0){alert("Cart is empty!");return}let m=document.getElementById('payMethod').value,a=document.getElementById('addr').value;if(!a){alert("Address daalo pehle!");return}alert("✅ Order Placed! "+m+" - ₹"+total+"\nDelivering to: "+a+"\nHum call karenge: 9122068042 se");cart={};updateCart();toggleCart(false)}
+render();updateCart();
+</script></body></html>
