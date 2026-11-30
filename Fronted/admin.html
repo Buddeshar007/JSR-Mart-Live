@@ -210,7 +210,34 @@ async function delProduct(id) {
   loop();
 })();
 
-loadList();
+function loadListasync function loadList(){
+  const listEl = document.getElementById('productList') || document.querySelector('tbody');
+  const countEl = document.getElementById('productCount');
+  const badge = document.getElementById('statusBadge');
+  try{
+    const res = await fetch(API);
+    if(!res.ok) throw new Error('bad');
+    const data = await res.json();
+    const products = Array.isArray(data) ? data : (data.products || []);
+    isOnline = true;
+    if(badge){ badge.textContent = '● Backend Connected'; badge.style.color = 'green'; }
+    if(countEl) countEl.textContent = products.length;
+    if(listEl){
+      listEl.innerHTML = products.map(p => `
+        <tr>
+          <td>${p.name || ''}</td>
+          <td>₹${p.price || 0}</td>
+          <td>${p.stock ?? p.quantity ?? ''}</td>
+          <td><button onclick="deleteProduct(${p.id})">Delete</button></td>
+        </tr>`).join('');
+    }
+    localStorage.setItem('jsr_products', JSON.stringify(products));
+  }catch(e){
+    isOnline = false;
+    if(badge){ badge.textContent = '● Local Mode'; badge.style.color = 'orange'; }
+    console.log('Backend fail, local mode', e);
+  }
+}
 </script>
 </body>
 </html>
