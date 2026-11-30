@@ -235,20 +235,28 @@ const FALLBACK_PRODUCTS=[
 {id:14,name:"Happilo California Almonds 500g",cat:"Groceries",price:399,mrp:699,stock:40,img:"https://images.unsplash.com/photo-1508061253366-f7da158b6d46?w=500"},
 {id:15,name:"Surf Excel Matic Liquid 2 Litre",cat:"Daily Needs",price:389,mrp:480,stock:20,img:"https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?w=500"}
 ];
-const CAT_IMG={
-"Mobiles":"https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=500",
-"Electronics":"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500",
-"Laptops & Audio":"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500",
-"Appliances":"https://images.unsplash.com/photo-1570222094114-d054a817e56b?w=500",
-"Home":"https://images.unsplash.com/photo-1589927986089-35812388d1f4?w=500",
-"Fashion":"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500",
-"Groceries":"https://images.unsplash.com/photo-1508061253366-f7da158b6d46?w=500",
-"Daily Needs":"https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?w=500"
-};
 function getImgUrl(p){
   if(p.imageUrl && p.imageUrl.startsWith("http") && !p.imageUrl.includes("placehold")) return p.imageUrl;
   if(p.image && p.image.startsWith("http") && !p.image.includes("placehold")) return p.image;
   if(p.img && p.img.startsWith("http") && !p.img.includes("placehold")) return p.img;
+
+  const n = (p.name||"").toLowerCase();
+  if(n.includes("tv")) return "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=500";
+  if(n.includes("washer")||n.includes("washing")||n.includes("washing machine")) return "https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=500";
+  if(n.includes("mixer")||n.includes("grinder")) return "https://images.unsplash.com/photo-1570222094114-d054a817e56b?w=500";
+  if(n.includes("laptop")||n.includes("aerobook")||n.includes("book")) return "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500";
+  if(n.includes("headphone")||n.includes("earbud")||n.includes("airdopes")||n.includes("watch")) return "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500";
+  if(n.includes("mobile")||n.includes("nova")||n.includes("galaxy")||n.includes("5g")) return "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=500";
+  if(n.includes("shoe")||n.includes("t-shirt")||n.includes("shirt")) return "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500";
+  if(n.includes("almond")||n.includes("chopper")) return "https://images.unsplash.com/photo-1508061253366-f7da158b6d46?w=500";
+
+  const CAT_IMG={
+    "Mobiles":"https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=500",
+    "Electronics":"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500",
+    "Appliances":"https://images.unsplash.com/photo-1570222094114-d054a817e56b?w=500",
+    "Home":"https://images.unsplash.com/photo-1589927986089-35812388d1f4?w=500",
+    "Fashion":"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500"
+  };
   return CAT_IMG[p.category] || CAT_IMG[p.cat] || "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500";
 }
 async function loadBackend(){try{const r=await fetch(API+"/api/products");if(!r.ok)throw 0;const d=await r.json();if(!d||!d.length)throw 0;PRODUCTS=d.map((p,i)=>({id:p.id||i+1,name:p.name||"Product",cat:p.category||p.cat||"Mobiles",price:Number(p.price)||999,mrp:Number(p.mrp)||Math.round((Number(p.price)||999)*1.3),stock:p.stock===undefined?10:Number(p.stock),img:getImgUrl(p)}))}catch(e){PRODUCTS=FALLBACK_PRODUCTS}initPage()}
