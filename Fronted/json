@@ -1,0 +1,20 @@
+{
+  "name": "JSR Mart - Online Grocery & Shopping",
+  "short_name": "JSR Mart",
+  "start_url": "/Fronted/index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0078ad",
+  "icons": [
+    {
+      "src": "https://placehold.co",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://placehold.co",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

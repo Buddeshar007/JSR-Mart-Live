@@ -1,0 +1,442 @@
+[
+  {
+    "id": 1,
+    "name": "Nova X5 5G (8GB/128GB)",
+    "cat": "Mobiles",
+    "price": 16199,
+    "mrp": 21999,
+    "emoji": "📱",
+    "rating": 4.4,
+    "hue": 330
+  },
+  {
+    "id": 2,
+    "name": "Spark Lite 4G (4GB/64GB)",
+    "cat": "Mobiles",
+    "price": 6999,
+    "mrp": 9999,
+    "emoji": "📲",
+    "rating": 4.1,
+    "hue": 200
+  },
+  {
+    "id": 3,
+    "name": "Orbit Pro Max 5G",
+    "cat": "Mobiles",
+    "price": 34999,
+    "mrp": 44999,
+    "emoji": "📱",
+    "rating": 4.7,
+    "hue": 270
+  },
+  {
+    "id": 4,
+    "name": "Fast Charger 45W Type-C",
+    "cat": "Mobiles",
+    "price": 799,
+    "mrp": 1499,
+    "emoji": "🔌",
+    "rating": 4.2,
+    "hue": 40
+  },
+  {
+    "id": 5,
+    "name": "AeroBook 14 (i5, 16GB, 512GB)",
+    "cat": "Laptops & Audio",
+    "price": 37990,
+    "mrp": 52990,
+    "emoji": "💻",
+    "rating": 4.5,
+    "hue": 220
+  },
+  {
+    "id": 6,
+    "name": "BassBuds True Wireless",
+    "cat": "Laptops & Audio",
+    "price": 1299,
+    "mrp": 3499,
+    "emoji": "🎧",
+    "rating": 4.3,
+    "hue": 290
+  },
+  {
+    "id": 7,
+    "name": "Studio Over-Ear Headphones",
+    "cat": "Laptops & Audio",
+    "price": 2499,
+    "mrp": 5999,
+    "emoji": "🎧",
+    "rating": 4.4,
+    "hue": 350
+  },
+  {
+    "id": 8,
+    "name": "Pocket Bluetooth Speaker",
+    "cat": "Laptops & Audio",
+    "price": 999,
+    "mrp": 2499,
+    "emoji": "🔊",
+    "rating": 4,
+    "hue": 160
+  },
+  {
+    "id": 9,
+    "name": "Tab Air 10.4\" (4GB/64GB)",
+    "cat": "Laptops & Audio",
+    "price": 15990,
+    "mrp": 21990,
+    "emoji": "📟",
+    "rating": 4.2,
+    "hue": 190
+  },
+  {
+    "id": 10,
+    "name": "Smart TV 32\" HD Ready",
+    "cat": "Appliances",
+    "price": 8599,
+    "mrp": 14999,
+    "emoji": "📺",
+    "rating": 4.3,
+    "hue": 210
+  },
+  {
+    "id": 11,
+    "name": "Front Load Washer 7kg",
+    "cat": "Appliances",
+    "price": 24990,
+    "mrp": 32990,
+    "emoji": "🧺",
+    "rating": 4.4,
+    "hue": 180
+  },
+  {
+    "id": 12,
+    "name": "Mixer Grinder 750W",
+    "cat": "Appliances",
+    "price": 2199,
+    "mrp": 4299,
+    "emoji": "🍹",
+    "rating": 4.2,
+    "hue": 20
+  },
+  {
+    "id": 13,
+    "name": "Air Fryer 4L Digital",
+    "cat": "Appliances",
+    "price": 4499,
+    "mrp": 8999,
+    "emoji": "🍟",
+    "rating": 4.5,
+    "hue": 30
+  },
+  {
+    "id": 14,
+    "name": "Ceiling Fan Smart BLDC",
+    "cat": "Appliances",
+    "price": 2899,
+    "mrp": 4999,
+    "emoji": "🌀",
+    "rating": 4.1,
+    "hue": 140
+  },
+  {
+    "id": 15,
+    "name": "High Protein Muesli 1kg",
+    "cat": "Groceries",
+    "price": 349,
+    "mrp": 599,
+    "emoji": "🥣",
+    "rating": 4.2,
+    "hue": 45
+  },
+  {
+    "id": 16,
+    "name": "Cold Pressed Oil 1L",
+    "cat": "Groceries",
+    "price": 289,
+    "mrp": 460,
+    "emoji": "🫒",
+    "rating": 4.3,
+    "hue": 90
+  },
+  {
+    "id": 17,
+    "name": "Premium Almonds 500g",
+    "cat": "Groceries",
+    "price": 399,
+    "mrp": 699,
+    "emoji": "🌰",
+    "rating": 4.5,
+    "hue": 30
+  },
+  {
+    "id": 18,
+    "name": "Fresh Fruits Box (2kg)",
+    "cat": "Groceries",
+    "price": 249,
+    "mrp": 399,
+    "emoji": "🍎",
+    "rating": 4.4,
+    "hue": 0
+  },
+  {
+    "id": 19,
+    "name": "Organic Basmati Rice 5kg",
+    "cat": "Groceries",
+    "price": 549,
+    "mrp": 799,
+    "emoji": "🍚",
+    "rating": 4.3,
+    "hue": 55
+  },
+  {
+    "id": 20,
+    "name": "Men's Cotton Polo T-Shirt",
+    "cat": "Fashion",
+    "price": 299,
+    "mrp": 999,
+    "emoji": "👕",
+    "rating": 4,
+    "hue": 210
+  },
+  {
+    "id": 21,
+    "name": "Women's Floral Kurti",
+    "cat": "Fashion",
+    "price": 449,
+    "mrp": 1299,
+    "emoji": "👗",
+    "rating": 4.3,
+    "hue": 320
+  },
+  {
+    "id": 22,
+    "name": "Running Sneakers Unisex",
+    "cat": "Fashion",
+    "price": 1199,
+    "mrp": 2999,
+    "emoji": "👟",
+    "rating": 4.4,
+    "hue": 15
+  },
+  {
+    "id": 23,
+    "name": "Classic Sunglasses UV400",
+    "cat": "Fashion",
+    "price": 349,
+    "mrp": 999,
+    "emoji": "🕶️",
+    "rating": 4.1,
+    "hue": 250
+  },
+  {
+    "id": 24,
+    "name": "Microfiber Mop Set",
+    "cat": "Home & Decor",
+    "price": 149,
+    "mrp": 399,
+    "emoji": "🧹",
+    "rating": 4,
+    "hue": 195
+  },
+  {
+    "id": 25,
+    "name": "Cozy Fleece Blanket",
+    "cat": "Home & Decor",
+    "price": 599,
+    "mrp": 1499,
+    "emoji": "🛏️",
+    "rating": 4.3,
+    "hue": 340
+  },
+  {
+    "id": 26,
+    "name": "LED Table Lamp",
+    "cat": "Home & Decor",
+    "price": 699,
+    "mrp": 1299,
+    "emoji": "💡",
+    "rating": 4.2,
+    "hue": 50
+  },
+  {
+    "id": 27,
+    "name": "Indoor Plant Pot Set",
+    "cat": "Home & Decor",
+    "price": 399,
+    "mrp": 799,
+    "emoji": "🪴",
+    "rating": 4.5,
+    "hue": 130
+  },
+  {
+    "id": 28,
+    "name": "Detergent Powder 2kg",
+    "cat": "Daily Needs",
+    "price": 349,
+    "mrp": 599,
+    "emoji": "🧼",
+    "rating": 4.3,
+    "hue": 200
+  },
+  {
+    "id": 29,
+    "name": "Toothpaste Pack of 3",
+    "cat": "Daily Needs",
+    "price": 149,
+    "mrp": 240,
+    "emoji": "🪥",
+    "rating": 4.2,
+    "hue": 170
+  },
+  {
+    "id": 30,
+    "name": "Hand Wash Refill 750ml",
+    "cat": "Daily Needs",
+    "price": 129,
+    "mrp": 220,
+    "emoji": "🧴",
+    "rating": 4.1,
+    "hue": 150
+  },
+  {
+    "id": 31,
+    "name": "Tissue Roll Pack of 6",
+    "cat": "Daily Needs",
+    "price": 199,
+    "mrp": 360,
+    "emoji": "🧻",
+    "rating": 4,
+    "hue": 60
+  },
+  {
+    "id": 32,
+    "name": "Dishwash Gel 1L",
+    "cat": "Daily Needs",
+    "price": 179,
+    "mrp": 299,
+    "emoji": "🍽️",
+    "rating": 4.2,
+    "hue": 120
+  },
+  {
+    "id": 33,
+    "name": "Baby Diapers Pack of 40",
+    "cat": "Daily Needs",
+    "price": 549,
+    "mrp": 899,
+    "emoji": "🍼",
+    "rating": 4.4,
+    "hue": 310
+  },
+  {
+    "id": 34,
+    "name": "Vitamin C Face Wash 100ml",
+    "cat": "Beauty",
+    "price": 199,
+    "mrp": 399,
+    "emoji": "🧴",
+    "rating": 4.2,
+    "hue": 40
+  },
+  {
+    "id": 35,
+    "name": "Hydrating Moisturizer 200ml",
+    "cat": "Beauty",
+    "price": 349,
+    "mrp": 699,
+    "emoji": "💧",
+    "rating": 4.3,
+    "hue": 190
+  },
+  {
+    "id": 36,
+    "name": "Eau de Parfum 100ml",
+    "cat": "Beauty",
+    "price": 799,
+    "mrp": 1999,
+    "emoji": "🌸",
+    "rating": 4.4,
+    "hue": 330
+  },
+  {
+    "id": 37,
+    "name": "Hair Dryer 1600W",
+    "cat": "Beauty",
+    "price": 899,
+    "mrp": 1999,
+    "emoji": "💨",
+    "rating": 4.1,
+    "hue": 280
+  },
+  {
+    "id": 38,
+    "name": "Power Bank 10000mAh",
+    "cat": "Laptops & Audio",
+    "price": 499,
+    "mrp": 2999,
+    "emoji": "🔋",
+    "rating": 4.2,
+    "hue": 100
+  },
+  {
+    "id": 39,
+    "name": "Neckband Bluetooth Earphones",
+    "cat": "Laptops & Audio",
+    "price": 649,
+    "mrp": 1499,
+    "emoji": "🎧",
+    "rating": 4.1,
+    "hue": 260
+  },
+  {
+    "id": 40,
+    "name": "Steam Iron 1200W",
+    "cat": "Appliances",
+    "price": 899,
+    "mrp": 1799,
+    "emoji": "👔",
+    "rating": 4.2,
+    "hue": 220
+  },
+  {
+    "id": 41,
+    "name": "Trolley Suitcase 24\"",
+    "cat": "Home & Decor",
+    "price": 1999,
+    "mrp": 4999,
+    "emoji": "🧳",
+    "rating": 4.3,
+    "hue": 20
+  },
+  {
+    "id": 42,
+    "name": "Kids Educational Toy Set",
+    "cat": "Home & Decor",
+    "price": 299,
+    "mrp": 699,
+    "emoji": "🧸",
+    "rating": 4.4,
+    "hue": 50
+  },
+  {
+    "id": 43,
+    "name": "Bike Helmet ISI",
+    "cat": "Fashion",
+    "price": 699,
+    "mrp": 1499,
+    "emoji": "⛑️",
+    "rating": 4.2,
+    "hue": 0
+  },
+  {
+    "id": 44,
+    "name": "Kids Cotton T-Shirt Set",
+    "cat": "Fashion",
+    "price": 349,
+    "mrp": 899,
+    "emoji": "👕",
+    "rating": 4.3,
+    "hue": 180
+  }
+]

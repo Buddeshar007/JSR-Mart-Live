@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0078ad">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JSR Mart – Shopping Festival</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="container header-row">
+    <a href="#" class="logo" onclick="filterCat('All');return false;">
+      <span class="logo-mark">J</span><span class="logo-text">JSR<b>Mart</b></span>
+    </a>
+    <div class="mode-toggle">
+      <button class="on">⚡ Quick</button>
+      <button>Shop all</button>
+    </div>
+    <div class="location"><small>Location ▾</small><strong>Pardih, Jharkhand 832401</strong></div>
+    <div class="search-wrap">
+      <span>🔍</span>
+      <input id="searchInput" placeholder="Search Mobiles, Groceries, Appliances..." oninput="renderAll()">
+    </div>
+    <div class="header-actions">
+      <a href="admin.html" class="icon-btn" title="Add or Manage Products">⚙️ Admin</a>
+      <button class="icon-btn" onclick="openOrders()">📦 My Orders</button>
+      <button class="icon-btn" onclick="openCart()">🛒 Cart <span class="badge" id="cartCount">0</span></button>
+      <button class="icon-btn" id="authBtn" onclick="openAuth()">👤 Sign In</button>
+    </div>
+  </div>
+  <nav class="nav">
+    <div class="container nav-row" id="navRow">
+      <button class="active" onclick="filterCat('All',this)">🏷️ Smart Buys</button>
+      <button onclick="filterCat('Mobiles',this)">📱 Mobiles</button>
+      <button onclick="filterCat('Electronics',this)">🎧 Electronics</button>
+      <button onclick="filterCat('Appliances',this)">🔌 Appliances</button>
+      <button onclick="filterCat('Home',this)">🏠 Home</button>
+      <button onclick="filterCat('Fashion',this)">👗 Fashion</button>
+      <button onclick="filterCat('Daily Needs',this)">🧴 Daily Needs</button>
+      <button onclick="filterCat('Groceries',this)">🥦 Groceries</button>
+      <button class="allcat-btn" onclick="toggleMega()">☰ All Categories ▾</button>
+    </div>
+    <div class="mega container" id="megaMenu"></div>
+  </nav>
+</header>
+
+<section class="hero-sec">
+  <div class="container">
+    <div class="hero-banner">
+      <div>
+        <span class="chip">LIVE NOW</span>
+        <h1>Shopping Festival</h1>
+        <p>Extra 10% off with code <b>JSR10</b></p>
+        <button class="btn-white" onclick="document.getElementById('dealsSec').scrollIntoView()">Shop Now →</button>
+      </div>
+      <div class="sale-card"><small>BLACK 🏷️</small><h2>FRIDAY</h2><span>SALE</span><em>LIVE NOW</em></div>
+    </div>
+    <div class="hero-tiles" id="heroTiles"></div>
+  </div>
+</section>
+
+<section class="container promo-banners" id="promoBanners"></section>
+
+<section class="container sec">
+  <div class="sec-head"><h2>Smart Buys & Top Picks</h2></div>
+  <div class="hscroll" id="smartRow"></div>
+</section>
+
+<section class="container sec">
+  <div class="sec-head"><h2>Trending Brands</h2></div>
+  <div class="brand-circles" id="brandCircles"></div>
+</section>
+
+<section class="pink-deal-band">
+  <div class="container">
+    <h2>Daily Essential Deals</h2>
+    <div class="hscroll" id="dailyRow"></div>
+  </div>
+</section>
+
+<section class="container sec" id="zoneSec"></section>
+
+<main class="container sec" id="dealsSec">
+  <div class="sec-head">
+    <h2 id="gridTitle">All Products</h2>
+    <select id="sortSel" onchange="renderAll()">
+      <option value="featured">Sort: Featured</option>
+      <option value="low">Price: Low to High</option>
+      <option value="high">Price: High to Low</option>
+    </select>
+  </div>
+  <div class="grid" id="productGrid"></div>
+</main>
+
+<footer class="footer">
+  <div class="container"><b>JSR Mart</b> • Made with ❤️ in Jharkhand • © 2026</div>
+</footer>
+
+<!-- Cart Drawer -->
+<div class="modal-bg" id="cartModal" onclick="if(event.target===this)closeModals()">
+  <div class="drawer-box">
+    <div class="m-head"><h3>🛒 My JSR Cart</h3><button onclick="closeModals()">✕</button></div>
+    <div id="cartItems" class="cart-list"></div>
+    <div>
+      <div class="tot-row"><span>Total</span><b id="cartTotal">₹0</b></div>
+      <button class="btn-grad" onclick="placeOrder()">Place Order →</button>
+    </div>
+  </div>
+</div>
+
+<!-- Sign In Modal -->
+<div class="modal-bg" id="authModal" onclick="if(event.target===this)closeModals()">
+  <div class="modal-box">
+    <div class="m-head"><h3>👤 Sign In to JSR Mart</h3><button onclick="closeModals()">✕</button></div>
+    <input id="loginEmail" type="email" placeholder="Email (jaise: rahul@gmail.com)">
+    <input id="loginPass" type="password" placeholder="Password (kam se kam 4 akshar)">
+    <button class="btn-grad" onclick="doLogin()">Sign In</button>
+  </div>
+</div>
+
+<!-- My Orders Modal -->
+<div class="modal-bg" id="ordersModal" onclick="if(event.target===this)closeModals()">
+  <div class="modal-box" style="width:min(480px,94vw)">
+    <div class="m-head"><h3>📦 Mere Pichhle Orders</h3><button onclick="closeModals()">✕</button></div>
+    <div id="ordersList" style="max-height:360px;overflow-y:auto"></div>
+  </div>
+</div>
+
+<script src="img-fallback.js"></script>
+<script src="app.js?v=101"></script>
+<nav class="mobile-bottom-nav">
+  <a href="#top" class="nav-item active">🏠<span>Home</span></a>
+  <a href="#categories" class="nav-item">📂<span>Categories</span></a>
+  <a href="#quick" class="nav-item">⚡<span>Quick</span></a>
+  <a href="javascript:void(0)" onclick="toggleCartDrawer()" class="nav-item">🛒<span>Cart</span></a>
+  <a href="#account" class="nav-item">👤<span>Account</span></a>
+</nav>
+</body>
+</html>
