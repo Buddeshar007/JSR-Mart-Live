@@ -25,6 +25,22 @@ public class ProductController {
         return productRepository.save(product);
     }
 
+    // ✅ YE NAYA HAI - EDIT / UPDATE WALA
+    @PutMapping("/{id}")
+    public Product updateProduct(@PathVariable Long id, @RequestBody Product updatedProduct) {
+        return productRepository.findById(id).map(product -> {
+            product.setName(updatedProduct.getName());
+            product.setCategory(updatedProduct.getCategory());
+            product.setCat(updatedProduct.getCat());
+            product.setPrice(updatedProduct.getPrice());
+            product.setMrp(updatedProduct.getMrp());
+            product.setStock(updatedProduct.getStock());
+            product.setImageUrl(updatedProduct.getImageUrl());
+            product.setImg(updatedProduct.getImg());
+            return productRepository.save(product);
+        }).orElseThrow(() -> new RuntimeException("Product nahi mila id: " + id));
+    }
+
     @DeleteMapping("/{id}")
     public void deleteProduct(@PathVariable Long id) {
         productRepository.deleteById(id);
