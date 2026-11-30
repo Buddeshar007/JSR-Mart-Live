@@ -2,6 +2,23 @@ let PRODUCTS = [], currentCat = "All", cart = [];
 const API = "https://onrender.com";
 
 const FALLBACK_PRODUCTS = [
+  { id: 1, name: "Samsung Galaxy M17e 5G (8GB/128GB)", cat: "Mobiles", price: 16199, mrp: 21999, img: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=500" },
+  { id: 2, name: "OnePlus Nord CE 4 Lite 5G", cat: "Mobiles", price: 19999, mrp: 24999, img: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=500" },
+  { id: 3, name: "Redmi Note 13 5G (128GB)", cat: "Mobiles", price: 15499, mrp: 20999, img: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=500" },
+  { id: 4, name: "HP 15s Core i5 12th Gen Laptop", cat: "Electronics", price: 46990, mrp: 58990, img: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500" },
+  { id: 5, name: "boAt Airdopes 141 ANC Earbuds", cat: "Electronics", price: 1299, mrp: 3490, img: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=500" },
+  { id: 6, name: "Sony WH-CH520 Wireless Headphones", cat: "Electronics", price: 3990, mrp: 5990, img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500" },
+  { id: 7, name: "Noise Pulse 2 Max Smart Watch", cat: "Electronics", price: 1499, mrp: 4999, img: "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=500" },
+  { id: 8, name: "LG 7 Kg Front Load Washing Machine", cat: "Appliances", price: 34990, mrp: 34990, img: "https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=500" },
+  { id: 9, name: "Bajaj Rex 500W Mixer Grinder 3 Jars", cat: "Appliances", price: 2199, mrp: 3999, img: "https://images.unsplash.com/photo-1570222094114-d054a817e56b?w=500" },
+  { id: 10, name: "Philips Heavyweight Dry Iron", cat: "Appliances", price: 899, mrp: 1495, img: "https://images.unsplash.com/photo-1585515320310-259814833e62?w=500" },
+  { id: 11, name: "Pigeon Handy Vegetable Chopper", cat: "Home", price: 169, mrp: 495, img: "https://images.unsplash.com/photo-1589927986089-35812388d1f4?w=500" },
+  { id: 12, name: "Men Cotton Regular Fit T-Shirt", cat: "Fashion", price: 349, mrp: 899, img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500" },
+  { id: 13, name: "Campus Men Running Sports Shoes", cat: "Fashion", price: 999, mrp: 1999, img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500" },
+  { id: 14, name: "Happilo California Almonds 500g", cat: "Groceries", price: 399, mrp: 699, img: "https://images.unsplash.com/photo-1508061253366-f7da158b6d46?w=500" },
+  { id: 15, name: "Surf Excel Matic Liquid 2 Litre", cat: "Daily Needs", price: 389, mrp: 480, img: "https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?w=500" }
+];
+const FALLBACK_PRODUCTS = [
   { id: 1, name: "Samsung Galaxy M17e 5G (8GB/128GB)", cat: "Mobiles", price: 16199, mrp: 21999, img: "https://media-amazon.com" },
   { id: 2, name: "OnePlus Nord CE 4 Lite 5G", cat: "Mobiles", price: 19999, mrp: 24999, img: "https://media-amazon.com" },
   { id: 3, name: "Redmi Note 13 5G (128GB)", cat: "Mobiles", price: 15499, mrp: 20999, img: "https://media-amazon.com" },
