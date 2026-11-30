@@ -1,11 +1,12 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // हर प्रोडक्ट के कीवर्ड के हिसाब से भरोसेमंद इमेज URLs
-  const productImages = {
+  const imageMap = {
     "samsung": "https://unsplash.com",
     "oneplus": "https://unsplash.com",
     "redmi": "https://unsplash.com",
+    "mobile": "https://unsplash.com",
     "laptop": "https://unsplash.com",
     "hp": "https://unsplash.com",
+    "electronic": "https://unsplash.com",
     "airdopes": "https://unsplash.com",
     "boat": "https://unsplash.com",
     "headphone": "https://unsplash.com",
@@ -13,50 +14,45 @@ document.addEventListener("DOMContentLoaded", () => {
     "watch": "https://unsplash.com",
     "noise": "https://unsplash.com",
     "washing": "https://unsplash.com",
+    "appliance": "https://unsplash.com",
     "mixer": "https://unsplash.com",
     "iron": "https://unsplash.com",
     "chopper": "https://unsplash.com",
+    "home": "https://unsplash.com",
     "t-shirt": "https://unsplash.com",
+    "fashion": "https://unsplash.com",
     "shoes": "https://unsplash.com",
     "almonds": "https://unsplash.com",
+    "grocer": "https://unsplash.com",
     "surf": "https://unsplash.com"
   };
 
-  const getMatchingImage = (title) => {
-    const lower = title.toLowerCase();
-    for (const key in productImages) {
-      if (lower.includes(key)) return productImages[key];
+  const findImage = (text) => {
+    const lower = (text || "").toLowerCase();
+    for (const key in imageMap) {
+      if (lower.includes(key)) return imageMap[key];
     }
-    return "https://placehold.co" + encodeURIComponent(title.slice(0, 15));
+    return "https://unsplash.com";
   };
 
-  const fixBrokenImages = () => {
-    document.querySelectorAll(".card, .product-card").forEach((card) => {
-      const img = card.querySelector("img");
-      const titleEl = card.querySelector("h3, h4, .product-title, .title");
-      const title = titleEl ? titleEl.textContent.trim() : "JSR Mart";
-
-      if (img) {
-        const applyFallback = () => {
-          img.onerror = null;
-          img.src = getMatchingImage(title);
-        };
-        img.onerror = applyFallback;
-        // यदि इमेज पहले ही फेल हो चुकी है
-        if (img.complete && img.naturalWidth === 0) {
-          applyFallback();
-        }
-      }
-    });
-
-    // बैनर और कैटेगरी की टूटी इमेजेज़ के लिए
+  const fixAllImages = () => {
     document.querySelectorAll("img").forEach((img) => {
+      const container = img.closest(".card, .product-card, div");
+      const label = (img.alt || "") + " " + (container ? container.textContent : "");
+
+      const replaceImg = () => {
+        img.onerror = null;
+        img.src = findImage(label);
+        img.style.objectFit = "cover";
+      };
+
+      img.onerror = replaceImg;
       if (img.complete && img.naturalWidth === 0) {
-        img.src = "https://placehold.co";
+        replaceImg();
       }
     });
   };
 
-  fixBrokenImages();
-  setInterval(fixBrokenImages, 1000);
+  fixAllImages();
+  setInterval(fixAllImages, 1000);
 });
