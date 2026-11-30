@@ -6,52 +6,34 @@
 <title>JSR Mart – Admin Panel</title>
 <style>
   :root { --pink: #e5005a; --purple: #7c3aed; --bg: #f4f6f9; --line: #e5e7eb; }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
   body { background: var(--bg); color: #141414; padding-bottom: 50px; overflow-x: hidden; }
-
   @keyframes gradMove { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
-  .top {
-    position: relative; overflow: hidden;
-    background: linear-gradient(-45deg, #e5005a, #8b0038, #7c3aed, #db2777);
-    background-size: 400% 400%; animation: gradMove 10s ease infinite;
-    padding: 22px 5%; color: #fff; display: flex; justify-content: space-between; align-items: center;
-    box-shadow: 0 8px 25px rgba(229,0,90,.25);
-  }
+  .top { position: relative; overflow: hidden; background: linear-gradient(-45deg, #e5005a, #8b0038, #7c3aed, #db2777); background-size: 400% 400%; animation: gradMove 10s ease infinite; padding: 22px 5%; color: #fff; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 8px 25px rgba(229,0,90,.25); }
   #adminCanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
   .top h2, .top .actions { position: relative; z-index: 2; }
-  .top h2 { font-size: 24px; font-weight: 900; letter-spacing: -.5px; }
-  .back-btn { background: #fff; color: var(--pink); padding: 9px 18px; border-radius: 24px; text-decoration: none; font-size: 13px; font-weight: 800; box-shadow: 0 4px 12px rgba(0,0,0,.15); transition: .2s; }
-  .back-btn:hover { transform: translateY(-2px); }
-
-  .wrap { width: min(1080px, 94%); margin: 28px auto; display: grid; grid-template-columns: 350px 1fr; gap: 24px; perspective: 1000px; }
-  .box {
-    background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 24px;
-    box-shadow: 0 10px 30px rgba(0,0,0,.06); transform-style: preserve-3d; transition: transform .2s ease, box-shadow .3s ease;
-  }
-  .box:hover { box-shadow: 0 18px 40px rgba(229,0,90,.12); }
-  .box h3 { margin-bottom: 16px; font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
-  label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; color: #4b5563; text-transform: uppercase; letter-spacing: .5px; }
-  input, select { width: 100%; padding: 11px 14px; border: 1.5px solid var(--line); border-radius: 12px; margin-bottom: 14px; outline: none; font-size: 14px; transition: .2s; }
+  .top h2 { font-size: 24px; font-weight: 900; }
+  .back-btn { background: #fff; color: var(--pink); padding: 9px 18px; border-radius: 24px; text-decoration: none; font-size: 13px; font-weight: 800; }
+  .wrap { width: min(1080px, 94%); margin: 28px auto; display: grid; grid-template-columns: 350px 1fr; gap: 24px; }
+  .box { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,.06); }
+  .box h3 { margin-bottom: 16px; font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; color: #4b5563; text-transform: uppercase; }
+  input, select { width: 100%; padding: 11px 14px; border: 1.5px solid var(--line); border-radius: 12px; margin-bottom: 14px; outline: none; font-size: 14px; }
   input:focus, select:focus { border-color: var(--pink); box-shadow: 0 0 0 4px rgba(229,0,90,.1); }
-
-  .btn {
-    width: 100%; padding: 12px; background: linear-gradient(135deg, var(--pink), #ff3385);
-    color: #fff; border: none; border-radius: 14px; font-weight: 800; font-size: 14px;
-    cursor: pointer; box-shadow: 0 6px 18px rgba(229,0,90,.3); transition: .2s;
-  }
-  .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(229,0,90,.4); }
-
+  .btn { width: 100%; padding: 12px; background: linear-gradient(135deg, var(--pink), #ff3385); color: #fff; border: none; border-radius: 14px; font-weight: 800; font-size: 14px; cursor: pointer; }
+  .btn-secondary { background: #111; }
   .status-pill { font-size: 11px; padding: 3px 10px; border-radius: 12px; font-weight: 700; margin-left: auto; }
   .online { background: #dcfce7; color: #16a34a; }
   .offline { background: #fef3c7; color: #d97706; }
-
   table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
   th { text-align: left; padding: 11px 10px; border-bottom: 2px solid var(--line); color: #6b7280; font-size: 12px; text-transform: uppercase; }
   td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--line); }
   tr:hover td { background: #fff7fb; }
   .cat-tag { background: #f3e8ff; color: #7e22ce; padding: 3px 9px; border-radius: 8px; font-size: 12px; font-weight: 700; }
-  .del { background: #fee2e2; color: #dc2626; border: none; padding: 6px 12px; border-radius: 8px; font-weight: 700; cursor: pointer; transition: .2s; }
-  .del:hover { background: #dc2626; color: #fff; }
+  .stock-tag { padding: 3px 9px; border-radius: 8px; font-size: 12px; font-weight: 700; background: #dcfce7; color: #16a34a; }
+  .stock-tag.out { background: #fee2e2; color: #dc2626; }
+  .del { background: #fee2e2; color: #dc2626; border: none; padding: 6px 12px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+  .edit { background: #dbeafe; color: #1d4ed8; border: none; padding: 6px 12px; border-radius: 8px; font-weight: 700; cursor: pointer; margin-right: 5px; }
   @media (max-width: 768px) { .wrap { grid-template-columns: 1fr; } }
 </style>
 </head>
@@ -60,18 +42,15 @@
 <div class="top">
   <canvas id="adminCanvas"></canvas>
   <h2>⚡ JSRMart Admin Studio</h2>
-  <div class="actions">
-    <a href="index.html" class="back-btn">← Live Store Dekhein</a>
-  </div>
+  <div class="actions"><a href="index.html" class="back-btn">← Live Store Dekhein</a></div>
 </div>
 
 <div class="wrap">
-  <!-- Naya Product Add Form -->
   <div class="box" id="formCard">
-    <h3>➕ Naya Product Jodein</h3>
+    <h3 id="formTitle">➕ Naya Product Jodein</h3>
+    <input type="hidden" id="editId" value="">
     <label>Product Name</label>
     <input id="pName" placeholder="Jaise: Redmi Note 14 5G">
-
     <label>Category</label>
     <select id="pCat">
       <option value="Mobiles">Mobiles</option>
@@ -82,27 +61,25 @@
       <option value="Groceries">Groceries</option>
       <option value="Daily Needs">Daily Needs</option>
     </select>
-
     <label>Selling Price (₹)</label>
     <input id="pPrice" type="number" placeholder="14999">
-
     <label>MRP / Purani Keemat (₹)</label>
     <input id="pMrp" type="number" placeholder="19999">
-
+    <label>Stock (Kitne Piece Hain)</label>
+    <input id="pStock" type="number" placeholder="10" value="10">
     <label>Image URL (Optional)</label>
     <input id="pImg" placeholder="https://... ya khali chhodein">
-
-    <button class="btn" onclick="saveProduct()">🚀 Product Save Karein</button>
+    <button class="btn" id="saveBtn" onclick="saveProduct()">🚀 Product Save Karein</button>
+    <button class="btn btn-secondary" id="cancelEditBtn" onclick="cancelEdit()" style="display:none;margin-top:10px">✕ Edit Cancel Karo</button>
   </div>
 
-  <!-- Maujooda Products List -->
   <div class="box">
-    <h3>
-      📦 Store Products (<span id="count">0</span>)
+    <h3>📦 Store Products (<span id="count">0</span>)
       <span id="srvBadge" class="status-pill offline">Checking...</span>
     </h3>
+    <input id="adminSearch" placeholder="🔍 Product dhoondho..." oninput="renderTable()" style="margin-bottom:12px">
     <table>
-      <thead><tr><th>Name</th><th>Category</th><th>Price</th><th>Action</th></tr></thead>
+      <thead><tr><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Action</th></tr></thead>
       <tbody id="listBody"></tbody>
     </table>
   </div>
@@ -111,6 +88,7 @@
 <script>
 const API = "https://jsr-mart.onrender.com/api/products";
 let isOnline = false;
+let allProducts = [];
 
 function getLocalProducts() {
   return JSON.parse(localStorage.getItem("jsrCustomProducts") || "[]");
@@ -119,58 +97,100 @@ function getLocalProducts() {
 async function loadList() {
   const badge = document.getElementById("srvBadge");
   try {
-
+    const res = await fetch(API);
     if (!res.ok) throw 0;
     const data = await res.json();
+    const products = Array.isArray(data) ? data : (data.products || []);
     isOnline = true;
     badge.innerText = "● Backend Connected";
     badge.className = "status-pill online";
-    renderTable(data);
+    allProducts = products;
+    localStorage.setItem("jsr_products", JSON.stringify(products));
   } catch (e) {
     isOnline = false;
     badge.innerText = "● Local Mode (Server Off)";
     badge.className = "status-pill offline";
-    renderTable(getLocalProducts());
+    allProducts = getLocalProducts();
   }
+  renderTable();
 }
 
-function renderTable(data) {
-  document.getElementById("count").innerText = data.length;
-  document.getElementById("listBody").innerHTML = data.length ? data.map(p => `
+function renderTable() {
+  const q = (document.getElementById("adminSearch")?.value || "").toLowerCase();
+  const data = allProducts.filter(p => (p.name || p.title || "").toLowerCase().includes(q));
+  document.getElementById("count").innerText = allProducts.length;
+  document.getElementById("listBody").innerHTML = data.length ? data.map(p => {
+    const stock = p.stock ?? p.quantity ?? 10;
+    return `
     <tr>
       <td><b>${p.name || p.title}</b></td>
-      <td><span class="cat-tag">${p.category || p.cat}</span></td>
+      <td><span class="cat-tag">${p.category || p.cat || "Mobiles"}</span></td>
       <td><b>₹${Number(p.price).toLocaleString()}</b></td>
-      <td><button class="del" onclick="delProduct(${p.id})">Delete</button></td>
-    </tr>
-  `).join("") : "<tr><td colspan='4' style='text-align:center;color:#777;padding:24px;'>Abhi koi custom product nahi hai. Baayi taraf se naya product jodein!</td></tr>";
+      <td><span class="stock-tag ${stock <= 0 ? 'out' : ''}">${stock <= 0 ? 'OUT' : stock}</span></td>
+      <td style="white-space:nowrap"><button class="edit" onclick="editProduct('${p.id}')">Edit</button><button class="del" onclick="delProduct('${p.id}')">Delete</button></td>
+    </tr>`;
+  }).join("") : "<tr><td colspan='5' style='text-align:center;color:#777;padding:24px;'>Koi product nahi mila.</td></tr>";
 }
 
-async function saveProduct() {
-  const payload = {
-    id: Date.now(),
-    name: document.getElementById("pName").value.trim(),
-    category: document.getElementById("pCat").value,
-    cat: document.getElementById("pCat").value,
-    price: Number(document.getElementById("pPrice").value),
-    mrp: Number(document.getElementById("pMrp").value) || Math.round(Number(document.getElementById("pPrice").value) * 1.25),
-    imageUrl: document.getElementById("pImg").value.trim()
-  };
-  if (!payload.name || !payload.price) return alert("Product ka naam aur price zaroor bharein!");
+function editProduct(id) {
+  const p = allProducts.find(x => String(x.id) === String(id));
+  if (!p) return;
+  document.getElementById("editId").value = p.id;
+  document.getElementById("pName").value = p.name || p.title || "";
+  document.getElementById("pCat").value = p.category || p.cat || "Mobiles";
+  document.getElementById("pPrice").value = p.price || "";
+  document.getElementById("pMrp").value = p.mrp || "";
+  document.getElementById("pStock").value = p.stock ?? p.quantity ?? 10;
+  document.getElementById("pImg").value = p.imageUrl || p.img || p.image || "";
+  document.getElementById("formTitle").innerText = "✏️ Product Edit Karo";
+  document.getElementById("saveBtn").innerText = "💾 Update Karo";
+  document.getElementById("cancelEditBtn").style.display = "block";
+  document.getElementById("formCard").scrollIntoView({ behavior: "smooth" });
+}
 
-  if (isOnline) {
-    await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
-  } else {
-    const list = getLocalProducts();
-    list.unshift(payload);
-    localStorage.setItem("jsrCustomProducts", JSON.stringify(list));
-  }
-
-  alert("✅ Naya Product Add Ho Gaya!");
+function cancelEdit() {
+  document.getElementById("editId").value = "";
   document.getElementById("pName").value = "";
   document.getElementById("pPrice").value = "";
   document.getElementById("pMrp").value = "";
+  document.getElementById("pStock").value = "10";
   document.getElementById("pImg").value = "";
+  document.getElementById("formTitle").innerText = "➕ Naya Product Jodein";
+  document.getElementById("saveBtn").innerText = "🚀 Product Save Karein";
+  document.getElementById("cancelEditBtn").style.display = "none";
+}
+
+async function saveProduct() {
+  const editId = document.getElementById("editId").value;
+  const price = Number(document.getElementById("pPrice").value);
+  const payload = {
+    id: editId ? editId : Date.now(),
+    name: document.getElementById("pName").value.trim(),
+    category: document.getElementById("pCat").value,
+    cat: document.getElementById("pCat").value,
+    price: price,
+    mrp: Number(document.getElementById("pMrp").value) || Math.round(price * 1.25),
+    stock: Number(document.getElementById("pStock").value) || 0,
+    imageUrl: document.getElementById("pImg").value.trim(),
+    img: document.getElementById("pImg").value.trim()
+  };
+  if (!payload.name || !payload.price) return alert("Product ka naam aur price zaroor bharein!");
+  try {
+    if (isOnline) {
+      if (editId) {
+        await fetch(`${API}/${editId}`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+      } else {
+        await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+      }
+    } else {
+      let list = getLocalProducts();
+      if (editId) list = list.map(x => String(x.id) === String(editId) ? payload : x);
+      else list.unshift(payload);
+      localStorage.setItem("jsrCustomProducts", JSON.stringify(list));
+    }
+  } catch (e) { alert("Save me dikkat aayi, phir try karo"); return; }
+  alert(editId ? "✅ Product Update Ho Gaya!" : "✅ Naya Product Add Ho Gaya!");
+  cancelEdit();
   loadList();
 }
 
@@ -179,13 +199,13 @@ async function delProduct(id) {
   if (isOnline) {
     await fetch(`${API}/${id}`, { method: "DELETE" });
   } else {
-    const list = getLocalProducts().filter(p => p.id !== id);
+    const list = getLocalProducts().filter(p => String(p.id) !== String(id));
     localStorage.setItem("jsrCustomProducts", JSON.stringify(list));
   }
   loadList();
 }
 
-// 3D Floating Particles in Top Header
+// 3D Particles
 (function() {
   const c = document.getElementById("adminCanvas");
   const ctx = c.getContext("2d");
@@ -210,34 +230,6 @@ async function delProduct(id) {
   loop();
 })();
 
-async function loadList(){
-  const listEl = document.getElementById('productList') || document.querySelector('tbody');
-  const countEl = document.getElementById('productCount');
-  const badge = document.getElementById('statusBadge');
-  try{
-    const res = await fetch(API);
-    if(!res.ok) throw new Error('bad');
-    const data = await res.json();
-    const products = Array.isArray(data) ? data : (data.products || []);
-    isOnline = true;
-    if(badge){ badge.textContent = '● Backend Connected'; badge.style.color = 'green'; }
-    if(countEl) countEl.textContent = products.length;
-    if(listEl){
-      listEl.innerHTML = products.map(p => `
-        <tr>
-          <td>${p.name || ''}</td>
-          <td>₹${p.price || 0}</td>
-          <td>${p.stock ?? p.quantity ?? ''}</td>
-          <td><button onclick="deleteProduct(${p.id})">Delete</button></td>
-        </tr>`).join('');
-    }
-    localStorage.setItem('jsr_products', JSON.stringify(products));
-  }catch(e){
-    isOnline = false;
-    if(badge){ badge.textContent = '● Local Mode'; badge.style.color = 'orange'; }
-    console.log('Backend fail, local mode', e);
-  }
-}
 loadList();
 </script>
 </body>
