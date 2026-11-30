@@ -20,24 +20,6 @@ const FALLBACK_PRODUCTS = [
 ];
 
 
-const FALLBACK_PRODUCTS = [
-  { id: 1, name: "Samsung Galaxy M17e 5G (8GB/128GB)", cat: "Mobiles", price: 16199, mrp: 21999, img: "https://media-amazon.com" },
-  { id: 2, name: "OnePlus Nord CE 4 Lite 5G", cat: "Mobiles", price: 19999, mrp: 24999, img: "https://media-amazon.com" },
-  { id: 3, name: "Redmi Note 13 5G (128GB)", cat: "Mobiles", price: 15499, mrp: 20999, img: "https://media-amazon.com" },
-  { id: 4, name: "HP 15s Core i5 12th Gen Laptop", cat: "Electronics", price: 46990, mrp: 58990, img: "https://media-amazon.com" },
-  { id: 5, name: "boAt Airdopes 141 ANC Earbuds", cat: "Electronics", price: 1299, mrp: 3490, img: "https://media-amazon.com" },
-  { id: 6, name: "Sony WH-CH520 Wireless Headphones", cat: "Electronics", price: 3990, mrp: 5990, img: "https://media-amazon.com" },
-  { id: 7, name: "Noise Pulse 2 Max Smart Watch", cat: "Electronics", price: 1499, mrp: 4999, img: "https://media-amazon.com" },
-  { id: 8, name: "LG 7 Kg Front Load Washing Machine", cat: "Appliances", price: 25990, mrp: 34990, img: "https://media-amazon.com" },
-  { id: 9, name: "Bajaj Rex 500W Mixer Grinder 3 Jars", cat: "Appliances", price: 2199, mrp: 3999, img: "https://media-amazon.com" },
-  { id: 10, name: "Philips Heavyweight Dry Iron", cat: "Appliances", price: 899, mrp: 1495, img: "https://media-amazon.com" },
-  { id: 11, name: "Pigeon Handy Vegetable Chopper", cat: "Home", price: 169, mrp: 495, img: "https://media-amazon.com" },
-  { id: 12, name: "Men Cotton Regular Fit T-Shirt", cat: "Fashion", price: 349, mrp: 899, img: "https://media-amazon.com" },
-  { id: 13, name: "Campus Men Running Sports Shoes", cat: "Fashion", price: 999, mrp: 1999, img: "https://media-amazon.com" },
-  { id: 14, name: "Happilo California Almonds 500g", cat: "Groceries", price: 399, mrp: 699, img: "https://media-amazon.com" },
-  { id: 15, name: "Surf Excel Matic Liquid 2 Litre", cat: "Daily Needs", price: 389, mrp: 480, img: "https://media-amazon.com" }
-];
-
 function getImgUrl(p) {
   if (p.imageUrl && p.imageUrl.startsWith("http")) return p.imageUrl;
   if (p.image && p.image.startsWith("http")) return p.image;
